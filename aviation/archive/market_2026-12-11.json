@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-11 18:54",
+  "updated_at_jst": "2026-12-11 20:28",
   "lessor_stocks": [
     {
       "symbol": "AER",
@@ -90,9 +90,9 @@
       "symbol": "AIR.PA",
       "name": "Airbus",
       "currency": "EUR",
-      "price": 197.62,
-      "change": -3.53,
-      "change_pct": -1.75,
+      "price": 199.6,
+      "change": -1.55,
+      "change_pct": -0.77,
       "date": "2026-12-11"
     }
   ],
@@ -100,15 +100,15 @@
     {
       "name": "Brent原油",
       "unit": "USD/bbl",
-      "price": 84.08,
-      "change_pct": -6.76,
+      "price": 83.55,
+      "change_pct": -7.35,
       "date": "2026-12-11"
     },
     {
       "name": "WTI原油",
       "unit": "USD/bbl",
-      "price": 77.89,
-      "change_pct": -4.91,
+      "price": 77.46,
+      "change_pct": -5.43,
       "date": "2026-12-11"
     }
   ],
@@ -132,22 +132,22 @@
     {
       "symbol": "EUR/USD",
       "name": "ユーロ/米ドル",
-      "price": 1.0839,
-      "change_pct": -0.488,
+      "price": 1.0828,
+      "change_pct": -0.585,
       "date": "2026-12-11"
     },
     {
       "symbol": "USD/JPY",
       "name": "米ドル/円",
-      "price": 161.167,
-      "change_pct": 0.045,
+      "price": 161.25,
+      "change_pct": 0.097,
       "date": "2026-12-11"
     },
     {
       "symbol": "USD/HKD",
       "name": "米ドル/香港ドル",
-      "price": 7.83,
-      "change_pct": 0.038,
+      "price": 7.8312,
+      "change_pct": 0.053,
       "date": "2026-12-11"
     }
   ]
