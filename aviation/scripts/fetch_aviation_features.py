@@ -13,7 +13,7 @@ from datetime import datetime, timezone, timedelta
 
 JST          = timezone(timedelta(hours=9))
 NEWS_API_KEY = os.environ.get("NEWS_API_KEY")
-OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-4.1-mini")
+OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
 
 client = OpenAI()
 
