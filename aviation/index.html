@@ -531,11 +531,14 @@
 <header>
   <div class="header-inner">
     <div class="logo-area">
-      <h1>✈ Aviation <span>Lease</span> Intelligence</h1>
-      <p>AIRCRAFT LEASING INDUSTRY · AI-POWERED DAILY BRIEF</p>
+      <h1 data-i18n="siteTitle">✈ Aviation <span>Lease</span> Intelligence</h1>
+      <p data-i18n="siteTagline">AIRCRAFT LEASING INDUSTRY · AI-POWERED DAILY BRIEF</p>
     </div>
     <div class="header-right">
       <div class="update-time" id="update-time"></div>
+      <button class="theme-toggle" id="lang-toggle" aria-label="Language / 言語切替">
+        <span id="lang-label">EN</span>
+      </button>
       <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
         <span id="theme-icon">☀</span>
         <span id="theme-label">ライト</span>
@@ -546,10 +549,10 @@
 
 <nav>
   <div class="nav-inner">
-    <a href="./index.html" class="active">📰 ニュース</a>
-    <a href="./features.html">📖 特集記事</a>
-    <a href="./market.html">📊 マーケット</a>
-    <a href="./archive.html">📅 アーカイブ</a>
+    <a href="./index.html" class="active" data-i18n="navNews">📰 ニュース</a>
+    <a href="./features.html" data-i18n="navFeatures">📖 特集記事</a>
+    <a href="./market.html" data-i18n="navMarket">📊 マーケット</a>
+    <a href="./archive.html" data-i18n="navArchive">📅 アーカイブ</a>
   </div>
 </nav>
 </div>
@@ -558,20 +561,78 @@
 
 <div class="hero">
   <div class="hero-date" id="hero-date">読み込み中...</div>
-  <h2 class="hero-title">航空機リース業界<span>Daily Brief</span></h2>
-  <p class="hero-desc">AIが世界の航空専門メディアを巡回し、リース業界に関わる重要ニュースを毎朝厳選・分析</p>
+  <h2 class="hero-title" data-i18n="heroTitle">航空機リース業界<span>Daily Brief</span></h2>
+  <p class="hero-desc" data-i18n="heroDesc">AIが世界の航空専門メディアを巡回し、リース業界に関わる重要ニュースを毎朝厳選・分析</p>
 </div>
 
 <main>
   <div id="app">
-    <div class="loading">ニュースを読み込み中...</div>
+    <div class="loading" data-i18n="loading">ニュースを読み込み中...</div>
   </div>
 </main>
 
 <footer>
-  <p>Aviation Lease Intelligence &mdash; Powered by AI | データは自動収集・AI分析によるものです</p>
-  <p>本サイトの情報は参考目的であり、投資・取引判断の根拠として使用しないでください。</p>
+  <p data-i18n="footer1">Aviation Lease Intelligence &mdash; Powered by AI | データは自動収集・AI分析によるものです</p>
+  <p data-i18n="footer2">本サイトの情報は参考目的であり、投資・取引判断の根拠として使用しないでください。</p>
 </footer>
+
+<script>
+  /* ===== Language toggle (JA / EN) ===== */
+  const I18N = {
+    ja: {
+      docTitle: 'Aviation Lease Intelligence | 航空機リース業界ニュース',
+      siteTitle: '✈ Aviation <span>Lease</span> Intelligence',
+      siteTagline: 'AIRCRAFT LEASING INDUSTRY · AI-POWERED DAILY BRIEF',
+      navNews: '📰 ニュース', navFeatures: '📖 特集記事', navMarket: '📊 マーケット', navArchive: '📅 アーカイブ',
+      heroTitle: '航空機リース業界<span>Daily Brief</span>',
+      heroDesc: 'AIが世界の航空専門メディアを巡回し、リース業界に関わる重要ニュースを毎朝厳選・分析',
+      loading: 'ニュースを読み込み中...',
+      footer1: 'Aviation Lease Intelligence &mdash; Powered by AI | データは自動収集・AI分析によるものです',
+      footer2: '本サイトの情報は参考目的であり、投資・取引判断の根拠として使用しないでください。',
+      updated: '更新', allNews: 'すべてのニュース', noNews: '本日のニュースはまだ準備中です。',
+      loadError: 'ニュースの読み込みに失敗しました。',
+      viewAnalysis: '詳細分析を見る', closeAnalysis: '閉じる',
+      whyMatters: '業界的重要性・今後の展開', leaseImpact: 'リース市場への影響',
+      prevDay: '← 前の日', nextDay: '次の日 →', latest: '最新へ →', latestLabel: '最新', archiveList: '📅 一覧',
+      justNow: 'たった今', minAgo: '分前', hourAgo: '時間前', yesterday: '昨日',
+      langBtn: 'EN'
+    },
+    en: {
+      docTitle: 'Aviation Lease Intelligence | Aircraft Leasing Industry News',
+      siteTitle: '✈ Aviation <span>Lease</span> Intelligence',
+      siteTagline: 'AIRCRAFT LEASING INDUSTRY · AI-POWERED DAILY BRIEF',
+      navNews: '📰 News', navFeatures: '📖 Features', navMarket: '📊 Market', navArchive: '📅 Archive',
+      heroTitle: 'Aircraft Leasing <span>Daily Brief</span>',
+      heroDesc: 'AI scans the world\'s aviation media every morning to select and analyze the key stories for the leasing industry',
+      loading: 'Loading news...',
+      footer1: 'Aviation Lease Intelligence &mdash; Powered by AI | Data is collected and analyzed automatically by AI',
+      footer2: 'Information on this site is for reference only and should not be used as a basis for investment or trading decisions.',
+      updated: 'Updated', allNews: 'All News', noNews: 'Today\'s news is not ready yet.',
+      loadError: 'Failed to load the news.',
+      viewAnalysis: 'View detailed analysis', closeAnalysis: 'Close',
+      whyMatters: 'Industry significance & outlook', leaseImpact: 'Impact on the leasing market',
+      prevDay: '← Previous day', nextDay: 'Next day →', latest: 'Latest →', latestLabel: 'Latest', archiveList: '📅 Index',
+      justNow: 'just now', minAgo: 'm ago', hourAgo: 'h ago', yesterday: 'yesterday',
+      langBtn: '日本語'
+    }
+  };
+  let currentLang = localStorage.getItem('aviation-lang') === 'en' ? 'en' : 'ja';
+  function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ja[key] || key; }
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ja';
+    document.title = t('docTitle');
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    const lbl = document.getElementById('lang-label');
+    if (lbl) lbl.textContent = t('langBtn');
+    localStorage.setItem('aviation-lang', lang);
+  }
+  document.getElementById('lang-toggle').addEventListener('click', () => {
+    localStorage.setItem('aviation-lang', currentLang === 'en' ? 'ja' : 'en');
+    location.reload();
+  });
+  applyLang(currentLang);
+</script>
 
 <script>
   /* ===== Theme toggle ===== */
@@ -608,6 +669,11 @@ function formatDateJa(str) {
   if (!str) return '';
   const d = new Date(str.replace(' ', 'T') + '+09:00');
   if (isNaN(d)) return str;
+  if (currentLang === 'en') {
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+    }).format(d);
+  }
   const parts = new Intl.DateTimeFormat('ja-JP', {
     timeZone: 'Asia/Tokyo',
     year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'long'
@@ -617,6 +683,11 @@ function formatDateJa(str) {
 }
 
 function todayJa() {
+  if (currentLang === 'en') {
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+    }).format(new Date());
+  }
   const parts = new Intl.DateTimeFormat('ja-JP', {
     timeZone: 'Asia/Tokyo',
     year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'long'
@@ -630,10 +701,10 @@ function timeAgo(str) {
   const d = new Date(str.replace(' ', 'T') + '+09:00');
   if (isNaN(d)) return '';
   const diff = (Date.now() - d) / 1000;
-  if (diff < 60)      return 'たった今';
-  if (diff < 3600)    return `${Math.floor(diff / 60)}分前`;
-  if (diff < 86400)   return `${Math.floor(diff / 3600)}時間前`;
-  if (diff < 172800)  return '昨日';
+  if (diff < 60)      return t('justNow');
+  if (diff < 3600)    return `${Math.floor(diff / 60)}${t('minAgo')}`;
+  if (diff < 86400)   return `${Math.floor(diff / 3600)}${t('hourAgo')}`;
+  if (diff < 172800)  return t('yesterday');
   const parts = new Intl.DateTimeFormat('ja-JP', {
     timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric'
   }).formatToParts(d);
@@ -665,7 +736,7 @@ function toggleCard(btn, id) {
   const open = el.classList.toggle('open');
   btn.classList.toggle('open', open);
   const label = btn.querySelector('.expand-label');
-  if (label) label.textContent = open ? '閉じる' : '分析を見る';
+  if (label) label.textContent = open ? t('closeAnalysis') : t('viewAnalysis');
 }
 
 function insightsBlock(article, id) {
@@ -674,16 +745,16 @@ function insightsBlock(article, id) {
   const html = `
     <div class="card-insights" id="${id}">
       ${article.why_it_matters ? `<div class="insight-block">
-        <span class="insight-label">業界的重要性・今後の展開</span>
+        <span class="insight-label">${t('whyMatters')}</span>
         <span class="insight-text">${esc(article.why_it_matters)}</span>
       </div>` : ''}
       ${article.lease_impact ? `<div class="insight-block">
-        <span class="insight-label">リース市場への影響</span>
+        <span class="insight-label">${t('leaseImpact')}</span>
         <span class="insight-text">${esc(article.lease_impact)}</span>
       </div>` : ''}
     </div>`;
   const btn = `<button class="expand-btn" onclick="toggleCard(this,'${id}')">
-    <span class="expand-label">詳細分析を見る</span> <span class="expand-icon">&#9660;</span>
+    <span class="expand-label">${t('viewAnalysis')}</span> <span class="expand-icon">&#9660;</span>
   </button>`;
   return { html, btn };
 }
@@ -755,21 +826,21 @@ function renderDateNav(currentDate, dates) {
   const prevDate = currentDate ? (dates[idx + 1] || null) : (dates[0] || null);
   const nextDate = currentDate ? (idx > 0 ? dates[idx - 1] : null) : null;
 
-  const fmt = d => { if (!d) return '最新'; const [y,m,dd] = d.split('-').map(Number); return `${y}年${m}月${dd}日`; };
+  const fmt = d => { if (!d) return t('latestLabel'); const [y,m,dd] = d.split('-').map(Number); return currentLang === 'en' ? new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',year:'numeric',month:'short',day:'numeric'}).format(new Date(Date.UTC(y,m-1,dd))) : `${y}年${m}月${dd}日`; };
   const prevHtml = prevDate
-    ? `<a class="date-nav-btn" href="./index.html?date=${prevDate}">← 前の日</a>`
-    : `<span class="date-nav-btn disabled">← 前の日</span>`;
+    ? `<a class="date-nav-btn" href="./index.html?date=${prevDate}">${t('prevDay')}</a>`
+    : `<span class="date-nav-btn disabled">${t('prevDay')}</span>`;
   const nextHtml = currentDate
     ? (nextDate
-        ? `<a class="date-nav-btn" href="./index.html?date=${nextDate}">次の日 →</a>`
-        : `<a class="date-nav-btn" href="./index.html">最新へ →</a>`)
-    : `<span class="date-nav-btn disabled">次の日 →</span>`;
+        ? `<a class="date-nav-btn" href="./index.html?date=${nextDate}">${t('nextDay')}</a>`
+        : `<a class="date-nav-btn" href="./index.html">${t('latest')}</a>`)
+    : `<span class="date-nav-btn disabled">${t('nextDay')}</span>`;
 
   el.innerHTML = `<div class="date-nav">
     ${prevHtml}
     <span class="date-nav-current">${fmt(currentDate)}</span>
     ${nextHtml}
-    <span class="date-nav-archive"><a href="./archive.html">📅 一覧</a></span>
+    <span class="date-nav-archive"><a href="./archive.html">${t('archiveList')}</a></span>
   </div>`;
 }
 
@@ -792,7 +863,7 @@ async function loadNews() {
 
     const dateLabel = formatDateJa(data.generated_at_jst) || todayJa();
     document.getElementById('hero-date').textContent = dateLabel;
-    document.getElementById('update-time').textContent = `更新: ${data.generated_at_jst || ''}`;
+    document.getElementById('update-time').textContent = `${t('updated')}: ${data.generated_at_jst || ''}`;
 
     const brief = data.todays_brief || [];
     const cats  = data.categories  || {};
@@ -818,11 +889,11 @@ async function loadNews() {
 
     if (allArticles.length > 0) {
       const filterBtns = ['all', ...CATEGORIES].map(cat =>
-        `<button class="filter-btn${cat === 'all' ? ' active' : ''}" data-cat="${cat}" onclick="applyFilter('${cat}')">${catJa[cat] || cat}</button>`
+        `<button class="filter-btn${cat === 'all' ? ' active' : ''}" data-cat="${cat}" onclick="applyFilter('${cat}')">${currentLang === 'en' ? (cat === 'all' ? 'All' : cat) : (catJa[cat] || cat)}</button>`
       ).join('');
       html += `
         <div class="section-header">
-          <span class="section-title">すべてのニュース</span>
+          <span class="section-title">${t('allNews')}</span>
           <div class="section-divider"></div>
         </div>
         <div class="filter-bar">${filterBtns}</div>
@@ -831,7 +902,7 @@ async function loadNews() {
         </div>`;
     }
 
-    if (!html) html = `<div class="error-card"><p>本日のニュースはまだ準備中です。</p></div>`;
+    if (!html) html = `<div class="error-card"><p>${t('noNews')}</p></div>`;
     app.innerHTML = html;
 
   } catch (err) {
@@ -839,7 +910,7 @@ async function loadNews() {
     document.getElementById('hero-date').textContent = todayJa();
     app.innerHTML = `
       <div class="error-card">
-        <p>ニュースの読み込みに失敗しました。</p>
+        <p>${t('loadError')}</p>
         <p style="font-size:0.78rem;margin-top:8px;opacity:0.7;">${err.message}</p>
       </div>`;
   }
