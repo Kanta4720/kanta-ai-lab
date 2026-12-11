@@ -8,7 +8,7 @@ from openai import OpenAI
 from datetime import datetime, timezone, timedelta
 
 JST = timezone(timedelta(hours=9))
-OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-4.1-mini")
+OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
 client = OpenAI()
 
 
