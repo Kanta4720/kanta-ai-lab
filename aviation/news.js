@@ -6,7 +6,7 @@
   const { esc, mark, headline, excerpt } = site;
   const app = document.getElementById('app');
   const shortSummary = article => article.short_summary || excerpt(article.summary);
-  const shortImpact = article => article.short_lease_impact || excerpt(article.lease_impact);
+  const shortImpact = article => article.short_lease_impact || excerpt(article.lease_impact, 64);
 
   function card(article, index) {
     const source = site.sourceUrl(article.url);
@@ -16,10 +16,10 @@
       ['業界への影響（AI分析）', article.why_it_matters], ['リースへの影響（AI分析）', article.lease_impact],
     ];
     return `<article class="news-card" id="news-${index}" data-category="${esc(article.category)}">
-      <p class="news-meta">${category} · ${site.sourceLabel(article)}${article.published_at ? ` · ${esc(article.published_at.slice(0, 10))}` : ''}</p>
+      <p class="news-meta"><b>${category}</b>  ${site.sourceLabel(article)}${article.published_at ? ` · ${esc(article.published_at.slice(0, 10))}` : ''}</p>
       <h2 tabindex="-1">${headline(article)}</h2>
-      ${shortSummary(article) ? `<p><strong>${mark('facts')}</strong> ${esc(shortSummary(article))}</p>` : ''}
-      ${shortImpact(article) ? `<p><strong>${mark('impact')}</strong> ${esc(shortImpact(article))}</p>` : ''}
+      ${shortSummary(article) ? `<p class="digest">${esc(shortSummary(article))}</p>` : ''}
+      ${shortImpact(article) ? `<p class="impact"><strong>${mark('impact')}</strong> ${esc(shortImpact(article))}</p>` : ''}
       ${source ? `<a class="original-link" href="${esc(source)}" target="_blank" rel="noopener">${mark('original')} ↗</a>` : ''}
       ${sections.some(([, text]) => text) ? `<details>
         <summary>${mark('details')}</summary>
@@ -48,19 +48,21 @@
     const counts = new Map();
     for (const article of articles) counts.set(article.category, (counts.get(article.category) || 0) + 1);
     app.innerHTML = `
-      <div class="news-filters" aria-label="カテゴリー">
-        ${filters.map(([category, label]) => {
-          const count = category ? counts.get(category) || 0 : articles.length;
-          return `<button type="button" data-filter="${esc(category)}" aria-pressed="${!category}" ${count ? '' : 'disabled'}>${mark(label)} <span>${count}</span></button>`;
-        }).join('')}
-      </div>
-      ${brief.length ? `<details class="news-brief"><summary>${mark('brief')} (${brief.length})</summary>
-        <ul>${brief.map(article => {
-          const index = positions.get(article.url || article.title);
-          return `<li><a class="brief-link" href="#news-${index}" data-article="${index}">${headline(article)}</a>
-            <p>${esc(shortSummary(article))}</p></li>`;
-        }).join('')}</ul></details>` : ''}
-      <div class="article-list">${articles.map(card).join('')}</div>`;
+      <div class="news-layout">
+        <div class="news-filters" aria-label="カテゴリー">
+          ${filters.map(([category, label]) => {
+            const count = category ? counts.get(category) || 0 : articles.length;
+            return `<button type="button" data-filter="${esc(category)}" aria-pressed="${!category}" ${count ? '' : 'disabled'}>${mark(label)} <span>${count}</span></button>`;
+          }).join('')}
+        </div>
+        ${brief.length ? `<details class="news-brief" ${matchMedia('(min-width: 960px)').matches ? 'open' : ''}><summary>${mark('brief')} (${brief.length})</summary>
+          <ol>${brief.map(article => {
+            const index = positions.get(article.url || article.title);
+            return `<li><a class="brief-link" href="#news-${index}" data-article="${index}">${headline(article)}</a>
+              <p>${esc(article.source)}</p></li>`;
+          }).join('')}</ol></details>` : ''}
+        <div class="article-list">${articles.map(card).join('')}</div>
+      </div>`;
 
     const buttons = [...app.querySelectorAll('[data-filter]')];
     const cards = [...app.querySelectorAll('.news-card')];
@@ -83,6 +85,7 @@
         event.preventDefault();
         const index = Number(link.dataset.article);
         history.replaceState(null, '', site.articleLink(new URLSearchParams(location.search).get('date'), articles[index].url || articles[index].title));
+        if (matchMedia('(max-width: 959px)').matches) link.closest('details').open = false;
         openArticle(index);
       });
     }

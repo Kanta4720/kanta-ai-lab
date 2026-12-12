@@ -1,5 +1,12 @@
 const site = (() => {
   const labels = {
+    indexTitle: ['航空機リースニュース', 'Aircraft leasing news'],
+    featuresTitle: ['航空業界の特集記事', 'Aviation in depth'],
+    marketTitle: ['マーケット概況', 'Market overview'],
+    archiveTitle: ['過去号と記事検索', 'Issues and search'],
+    industry: ['業界分析', 'Industry Analysis'], future: ['航空の未来', 'Future of Aviation'],
+    strategy: ['航空会社の戦略', 'Airline Strategy'], technology: ['航空機技術', 'Aircraft Technology'],
+    infrastructure: ['空港・インフラ', 'Airport & Infrastructure'], culture: ['人と文化', 'People & Culture'],
     company: ['企業発表', 'Company release'], regulator: ['規制当局', 'Regulator'],
     trade: ['専門メディア', 'Trade press'], media: ['報道', 'Media'],
     news: ['ニュース', 'News'], features: ['特集', 'Features'],
@@ -91,7 +98,7 @@ const site = (() => {
     language.setAttribute('aria-label', language.title);
     language.setAttribute('aria-pressed', String(english));
     const theme = document.getElementById('theme-toggle');
-    theme.textContent = dark ? '☀' : '🌙';
+    theme.textContent = dark ? '☼' : '☾';
     theme.title = label(dark ? 'light' : 'dark');
     theme.setAttribute('aria-label', theme.title);
     theme.setAttribute('aria-pressed', String(dark));
@@ -139,7 +146,7 @@ const site = (() => {
     const link = (day, key) => `<a class="date-nav-btn" href="${issueUrl(kind, day)}">${mark(key)}</a>`;
     document.getElementById('date-nav').innerHTML = `<div class="date-nav">
       ${older ? link(older, 'older') : ''}
-      ${displayed ? `<time datetime="${displayed}">${displayed}</time>` : ''}
+      ${displayed ? `<time datetime="${displayed}">${displayed.replaceAll('-', '.')}</time>` : ''}
       ${newer ? link(newer, 'newer') : ''}
       ${archived ? link(null, 'latest') : ''}
     </div>`;
@@ -169,7 +176,7 @@ const site = (() => {
     const update = document.getElementById('update-time');
     const notices = [];
     if (timestamp) {
-      update.innerHTML = `${mark('updated')} <time datetime="${timestamp.replace(' ', 'T')}+09:00">${timestamp} JST</time>`;
+      update.innerHTML = `${mark('updated')} <time datetime="${timestamp.replace(' ', 'T')}+09:00">${timestamp.slice(11)} JST</time>`;
       if (!archived && Date.now() - Date.parse(timestamp.replace(' ', 'T') + '+09:00') > 36 * 3600000) {
         notices.push(`更新が遅れています。${timestamp.slice(0, 10)}版を表示中です。`);
       }

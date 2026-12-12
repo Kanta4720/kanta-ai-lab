@@ -4,247 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>アーカイブ | Aviation Lease Intelligence</title>
-  <style>
-    :root {
-      --bg: #070e1a;
-      --surface: #0d1b2e;
-      --surface2: #112240;
-      --accent: #1a6fdb;
-      --accent2: #2589ff;
-      --text: #e2eaf4;
-      --text-muted: #7a93b4;
-      --border: #1e3a5f;
-      --tag-bg: #0a2040;
-      --transition: all 0.2s ease;
-    }
-    [data-theme="light"] {
-      --bg: #f0f5fb;
-      --surface: #ffffff;
-      --surface2: #e4eef8;
-      --accent: #1a6fdb;
-      --accent2: #1a6fdb;
-      --text: #0d1e30;
-      --text-muted: #4a6a8a;
-      --border: #c0d4e8;
-      --tag-bg: #ddeaf8;
-    }
-    [data-theme="light"] header { background: rgba(240,245,251,0.92); }
-    [data-theme="light"] .logo-area h1 { color: #0d1e30; }
-    [data-theme="light"] .hero { background: linear-gradient(135deg, #0f2a5a 0%, #1a4a9a 50%, #1a6fdb 100%); }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Segoe UI', 'Helvetica Neue', Arial, 'Noto Sans JP', sans-serif;
-      min-height: 100vh;
-      line-height: 1.6;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    /* Header */
-    .sticky-top {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    header {
-      background: rgba(7,14,26,0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .header-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 24px;
-      gap: 16px;
-    }
-    .logo-area h1 { font-size: 1.25rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
-    .logo-area h1 span { color: var(--accent2); }
-    .logo-area p { font-size: 0.68rem; color: var(--text-muted); margin-top: 1px; letter-spacing: 0.5px; }
-    .header-right { display: flex; align-items: center; gap: 12px; }
-    .theme-toggle {
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 11px;
-      cursor: pointer;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      transition: var(--transition);
-      white-space: nowrap;
-    }
-    .theme-toggle:hover { border-color: var(--accent); color: var(--text); }
-
-    /* Nav */
-    nav {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner { max-width: 1000px; margin: 0 auto; display: flex; }
-    nav a {
-      display: inline-block;
-      padding: 11px 22px;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      font-weight: 500;
-      border-bottom: 2px solid transparent;
-      transition: var(--transition);
-    }
-    nav a:hover { color: var(--text); border-bottom-color: var(--border); }
-    nav a.active { color: var(--accent2); border-bottom-color: var(--accent2); }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #040b16 0%, #081630 50%, #0a1e45 100%);
-      padding: 40px 24px 32px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-label {
-      font-size: 0.68rem;
-      color: var(--accent2);
-      text-transform: uppercase;
-      letter-spacing: 2.5px;
-      margin-bottom: 12px;
-    }
-    .hero-title {
-      font-size: clamp(1.4rem, 3.5vw, 2rem);
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-    .hero-title span { color: var(--accent2); }
-    .hero-desc { font-size: 0.83rem; color: rgba(255,255,255,0.45); }
-
-    /* Main */
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 36px 24px 72px;
-    }
-
-
-    /* Search */
-    .search-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 36px; }
-    .search-label { display: block; color: var(--text); font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
-    .search-row { display: flex; gap: 8px; }
-    .search-input { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font: inherit; padding: 10px 12px; }
-    .search-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .search-button { background: var(--accent); border: 0; border-radius: 6px; color: #fff; cursor: pointer; font: inherit; font-weight: 700; padding: 10px 18px; white-space: nowrap; }
-    .search-button:hover { filter: brightness(1.12); }
-    .search-hint { color: var(--text-muted); font-size: 0.72rem; margin: 8px 0 0; }
-    .search-status { color: var(--text-muted); font-size: 0.78rem; margin: 18px 0 12px; }
-    .search-results { display: grid; gap: 10px; margin-bottom: 34px; }
-    .search-result { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
-    .search-result-title { color: var(--text); font-size: 0.95rem; font-weight: 700; margin: 0 0 8px; }
-    .search-result-title a { color: inherit; }
-    .search-result-title a:hover { color: var(--accent2); }
-    .search-result-meta { color: var(--text-muted); font-size: 0.72rem; margin-bottom: 8px; }
-    .search-result-summary { color: var(--text-muted); font-size: 0.8rem; line-height: 1.7; margin: 0; }
-    @media (max-width: 520px) { .search-row { flex-direction: column; } .search-button { width: 100%; } }
-
-    /* Month group */
-    .month-group { margin-bottom: 40px; }
-    .month-header {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent2);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .month-header::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* Date grid */
-    .date-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 10px;
-    }
-    .date-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      transition: var(--transition);
-    }
-    .date-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .date-display {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-    .day-of-week {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-    .date-links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .date-link {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: var(--accent2);
-      border: 1px solid rgba(37,137,255,0.25);
-      border-radius: 6px;
-      padding: 5px 10px;
-      transition: var(--transition);
-    }
-    .date-link:hover { background: rgba(37,137,255,0.1); border-color: var(--accent2); }
-    .date-link.no-features { color: var(--text-muted); border-color: var(--border); pointer-events: none; opacity: 0.5; }
-
-    /* Empty state */
-    .empty-state {
-      text-align: center;
-      padding: 80px 24px;
-      color: var(--text-muted);
-    }
-    .empty-state p { font-size: 0.9rem; line-height: 2; }
-    .empty-state .emoji { font-size: 3rem; margin-bottom: 16px; }
-
-    /* Footer */
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 24px;
-      text-align: center;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      line-height: 1.8;
-    }
-
-    @media (max-width: 640px) {
-      .logo-area p { display: none; }
-      .header-inner { padding: 10px 16px; }
-      nav a { padding: 10px 12px; font-size: 0.8rem; }
-      .date-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-      main { padding: 24px 14px 60px; }
-    }
-  </style>
   <link rel="stylesheet" href="./site.css">
 </head>
 <body>
@@ -252,13 +11,12 @@
 <div class="sticky-top">
 <header>
   <div class="header-inner">
-    <div class="logo-area">
-      <h1>✈ Aviation <span>Lease</span> Intelligence</h1>
-      <p>AIRCRAFT LEASING INDUSTRY · AI-POWERED DAILY BRIEF</p>
-    </div>
+    <a class="logo-area" href="./index.html" lang="en">
+      <h1>Aviation <i>Lease</i> <span>Intelligence</span></h1>
+    </a>
     <div class="header-right">
       <button class="theme-toggle" id="lang-toggle" type="button" aria-label="英語の見出しとメニューに切り替える"><span lang="ja">日本語</span> / <span lang="en">EN</span></button>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="テーマ切替">🌙</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="テーマ切替"></button>
     </div>
   </div>
 </header>
@@ -271,11 +29,13 @@
 </div></nav>
 </div>
 
-<div class="hero">
-  <div class="hero-label">ARCHIVE</div>
-  <h2 class="hero-title">過去の<span>ニュースアーカイブ</span></h2>
-  <p class="hero-desc">過去のニュースブリーフと特集記事を日付から閲覧できます</p>
+<div class="cover">
+  <div class="cover-inner">
+    <p class="section-name" data-label="archiveTitle">過去号と記事検索</p>
+    <h2 lang="en">Archive</h2>
+  </div>
 </div>
+
 
 <main>
   <section class="search-panel" aria-labelledby="search-heading">
@@ -290,7 +50,7 @@
   <div id="search-results" class="search-results" hidden></div>
   <button id="search-more" class="search-button" type="button" data-label="more" hidden>さらに表示</button>
 
-  <div id="app"><p style="color:var(--text-muted);text-align:center;padding:60px 0;">読み込み中...</p></div>
+  <div id="app"><p>読み込み中...</p></div>
 </main>
 
 <footer>
@@ -433,7 +193,7 @@
       app.innerHTML = html;
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     } catch (err) {
-      app.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:60px 0;">読み込みに失敗しました: ${escapeHtml(err.message)}</p>`;
+      app.innerHTML = `<p>読み込みに失敗しました: ${escapeHtml(err.message)}</p>`;
     }
   }
 
