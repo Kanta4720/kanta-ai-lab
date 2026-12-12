@@ -11,7 +11,10 @@ import requests
 import feedparser
 import trafilatura
 from openai import OpenAI
+
+from ai_errors import CreditsExhausted, check_rate_limit
 from datetime import datetime, timezone, timedelta
+from threading import Event
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # --- 設定 --- #
@@ -22,6 +25,7 @@ NEWS_API_KEY = os.environ.get("NEWS_API_KEY")
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
 
 client = OpenAI()
+credits_exhausted = Event()
 
 CATEGORIES = ["Lease Market", "Fleet & Orders", "Airline Finance", "Regulations", "Geopolitics", "Sustainability"]
 
@@ -198,6 +202,9 @@ def analyze_with_ai(content, title):
 
 出力形式:
 {{
+  "title_ja": "原文に沿った日本語見出し（45字以内）",
+  "short_summary": "何が起きたかを具体的に伝える日本語1文",
+  "short_lease_impact": "リースへの影響を日本語1文で。推測は可能性として示す",
   "summary": "【3〜5文】記事の核心を詳しく要約。何が起きたか・いつ・誰が関与しているか・規模や数字・経緯を網羅し、原文を読まなくても全体像が把握できる水準で書く（日本語）",
   "background": "【2〜3文】この事象が生まれた業界的背景・歴史的経緯。なぜ今このニュースが重要になっているのかの文脈（日本語）",
   "why_it_matters": "【3〜4文】航空業界全体への影響と重要性。今後起こりうる展開の予測、他社・他市場への波及効果、見落とされがちな論点を専門家視点で解説（日本語）",
@@ -226,10 +233,17 @@ def analyze_with_ai(content, title):
         )
         return json.loads(resp.choices[0].message.content)
     except Exception as e:
+        try:
+            check_rate_limit(e)
+        except CreditsExhausted:
+            credits_exhausted.set()
+            raise
         print(f"[AI] 分析エラー '{title[:50]}': {e}")
         return None
 
 def process_article(raw):
+    if credits_exhausted.is_set():
+        return None
     """1記事を処理してAI分析済みの記事dictを返す"""
     print(f"Processing: {raw['title'][:70]}")
     try:
@@ -244,12 +258,17 @@ def process_article(raw):
             print(f"  → コンテンツ取得失敗、スキップ")
             return None
 
+        if credits_exhausted.is_set():
+            return None
         analysis = analyze_with_ai(content, raw["title"])
         if not analysis:
             return None
 
         return {
             "title":          raw["title"],
+            "title_ja":       analysis.get("title_ja", ""),
+            "short_summary":  analysis.get("short_summary", ""),
+            "short_lease_impact": analysis.get("short_lease_impact", ""),
             "summary":        analysis.get("summary", ""),
             "background":     analysis.get("background", ""),
             "why_it_matters": analysis.get("why_it_matters", ""),
@@ -259,6 +278,8 @@ def process_article(raw):
             "url":            raw["url"],
             "published_at":   raw["published_at"],
         }
+    except CreditsExhausted:
+        raise
     except Exception as e:
         print(f"[処理エラー] '{raw['title'][:50]}': {e}")
         return None
@@ -290,6 +311,7 @@ def select_top5(articles):
         indices = result.get("top5_indices", [])
         return [articles[i] for i in indices if i < len(articles)]
     except Exception as e:
+        check_rate_limit(e)
         print(f"[TOP5選定エラー] {e}")
         return articles[:5]
 
@@ -314,6 +336,10 @@ def main():
                 result = future.result()
                 if result:
                     processed.append(result)
+            except CreditsExhausted:
+                for pending in futures:
+                    pending.cancel()
+                raise
             except Exception as e:
                 print(f"[並列処理エラー] {futures[future][:50]}: {e}")
 
@@ -353,4 +379,8 @@ if __name__ == "__main__":
     if not api_key:
         print("Error: OPENAI_API_KEY environment variable not set or empty.")
         sys.exit(1)
-    main()
+    try:
+        main()
+    except CreditsExhausted as error:
+        print(f"::error::{error}")
+        sys.exit(42)

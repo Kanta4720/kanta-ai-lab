@@ -245,6 +245,7 @@
       main { padding: 24px 14px 60px; }
     }
   </style>
+  <link rel="stylesheet" href="./site.css">
 </head>
 <body>
 
@@ -256,22 +257,18 @@
       <p>AIRCRAFT LEASING INDUSTRY · AI-POWERED DAILY BRIEF</p>
     </div>
     <div class="header-right">
-      <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
-        <span id="theme-icon">☀</span>
-        <span id="theme-label">ライト</span>
-      </button>
+      <button class="theme-toggle" id="lang-toggle" type="button" aria-label="メニューの表示言語">JA</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="テーマ切替">🌙</button>
     </div>
   </div>
 </header>
 
-<nav>
-  <div class="nav-inner">
-    <a href="./index.html">📰 ニュース</a>
-    <a href="./features.html">📖 特集記事</a>
-    <a href="./market.html">📊 マーケット</a>
-    <a href="./archive.html" class="active">📅 アーカイブ</a>
-  </div>
-</nav>
+<nav><div class="nav-inner">
+    <a href="./index.html" data-route="news" data-label="news">ニュース</a>
+    <a href="./features.html" data-route="features" data-label="features">特集</a>
+    <a href="./market.html" data-route="market" data-label="market">市場</a>
+    <a href="./archive.html" data-route="archive" data-label="archive" class="active" aria-current="page">過去号</a>
+</div></nav>
 </div>
 
 <div class="hero">
@@ -282,15 +279,16 @@
 
 <main>
   <section class="search-panel" aria-labelledby="search-heading">
-    <label id="search-heading" class="search-label" for="search-input">アーカイブを検索</label>
+    <label id="search-heading" class="search-label" for="search-input" data-label="searchArchive">過去号を検索</label>
     <form id="search-form" class="search-row">
       <input id="search-input" class="search-input" type="search" autocomplete="off" placeholder="例：Boeing、リース、737 MAX" aria-label="アーカイブ検索">
-      <button class="search-button" type="submit">検索</button>
+      <button class="search-button" type="submit" data-label="search">検索</button>
     </form>
     <p class="search-hint">ニュースのタイトル、要約、背景、リースへの影響、媒体名を検索できます。</p>
   </section>
-  <div id="search-status" class="search-status" hidden></div>
+  <div id="search-status" role="status" class="search-status" hidden></div>
   <div id="search-results" class="search-results" hidden></div>
+  <button id="search-more" class="search-button" type="button" data-label="more" hidden>さらに表示</button>
 
   <div id="app"><p style="color:var(--text-muted);text-align:center;padding:60px 0;">読み込み中...</p></div>
 </main>
@@ -300,24 +298,8 @@
   データはOpenAI APIおよびNewsAPIにより毎朝自動生成されます
 </footer>
 
+<script src="./site.js"></script>
 <script>
-  // Theme
-  const saved = localStorage.getItem('aviation-theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
-  function updateThemeBtn() {
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    document.getElementById('theme-icon').textContent  = isDark ? '☀' : '🌙';
-    document.getElementById('theme-label').textContent = isDark ? 'ライト' : 'ダーク';
-  }
-  updateThemeBtn();
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    const cur = document.documentElement.getAttribute('data-theme');
-    const next = cur === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('aviation-theme', next);
-    updateThemeBtn();
-  });
-
   const DOW_JA = ['日', '月', '火', '水', '木', '金', '土'];
 
   function formatDateLabel(d) {
@@ -339,61 +321,78 @@
 
   function resultFields(article) {
     return [
-      article.title, article.summary, article.background, article.why_it_matters,
+      article.title_ja, article.title, article.summary, article.background, article.why_it_matters,
       article.lease_impact, article.category, article.source, article.published_at
     ].map(normalizeSearchText).join(' ');
   }
 
+  let searchIndex;
+  let requestId = 0;
+  let matches = [];
+  let shown = 0;
+  const pageSize = 20;
+  const status = document.getElementById('search-status');
+  const results = document.getElementById('search-results');
+  const more = document.getElementById('search-more');
+
+  function renderSearchPage() {
+    results.insertAdjacentHTML('beforeend', matches.slice(shown, shown + pageSize).map(({ article }) => {
+      const latestDate = article.dates?.[0];
+      const source = site.sourceUrl(article.url);
+      const title = escapeHtml(article.title_ja || article.title);
+      const dateLink = latestDate ? site.articleLink(latestDate, article.url) : '';
+      return `<article class="search-result">
+        <h3 class="search-result-title">${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener">${title}</a>` : title}</h3>
+        <div class="search-result-meta">${escapeHtml([latestDate, article.category, article.source].filter(Boolean).join(' · '))}
+          ${dateLink ? ` · <a href="${escapeHtml(dateLink)}">${site.mark('posted')}</a>` : ''}
+        </div>
+        <p class="search-result-summary">${escapeHtml(article.short_summary || article.summary)}</p>
+      </article>`;
+    }).join(''));
+    shown += pageSize;
+    more.hidden = shown >= matches.length;
+  }
+
   async function searchArchive(query) {
-    const status = document.getElementById('search-status');
-    const results = document.getElementById('search-results');
+    const currentRequest = ++requestId;
     const normalized = normalizeSearchText(query);
-    if (!normalized) {
-      status.hidden = true;
-      results.hidden = true;
-      results.innerHTML = '';
-      return;
-    }
+    results.replaceChildren();
+    results.hidden = true;
+    more.hidden = true;
+    status.hidden = !normalized;
+    if (!normalized) return;
 
-    status.hidden = false;
-    status.textContent = '検索中...';
+    status.textContent = '検索中…';
     try {
-      const res = await fetch('./search-index.json');
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-      const articles = data.articles || [];
-      const terms = normalized.split(' ').filter(Boolean);
-      const matches = articles.filter(article => {
-        const text = resultFields(article);
-        return terms.every(term => text.includes(term));
-      });
-
-      status.textContent = matches.length + '件のニュースが見つかりました';
-      results.hidden = false;
-      results.innerHTML = matches.length ? matches.map(article => {
-        const latestDate = (article.dates && article.dates[0]) || '';
-        const dateLabel = article.dates && article.dates.length > 1
-          ? latestDate + ' ほか' + article.dates.length + '日掲載'
-          : latestDate;
-        const dateLink = latestDate ? './index.html?date=' + encodeURIComponent(latestDate) : article.url;
-        return '<article class="search-result">'
-          + '<h3 class="search-result-title"><a href="' + escapeHtml(article.url) + '" target="_blank" rel="noopener">' + escapeHtml(article.title) + '</a></h3>'
-          + '<div class="search-result-meta">' + escapeHtml(dateLabel) + ' ・ ' + escapeHtml(article.category) + ' ・ ' + escapeHtml(article.source) + ' ・ <a href="' + escapeHtml(dateLink) + '">掲載日のニュースを見る</a></div>'
-          + '<p class="search-result-summary">' + escapeHtml(article.summary) + '</p>'
-          + '</article>';
-      }).join('') : '<p class="search-status">一致するニュースはありませんでした。</p>';
-    } catch (err) {
-      status.textContent = '検索データの読み込みに失敗しました: ' + err.message;
-      results.hidden = true;
+      searchIndex ??= site.json('./search-index.json')
+        .then(data => (data.articles || []).map(article => ({ article, text: resultFields(article) })))
+        .catch(error => {
+          searchIndex = undefined;
+          throw error;
+        });
+      const articles = await searchIndex;
+      if (currentRequest !== requestId) return;
+      const terms = normalized.split(' ');
+      matches = articles.filter(({ text }) => terms.every(term => text.includes(term)));
+      status.textContent = matches.length ? `${matches.length}件のニュースが見つかりました` : '一致するニュースはありませんでした。';
+      shown = 0;
+      results.hidden = !matches.length;
+      if (matches.length) renderSearchPage();
+    } catch (error) {
+      if (currentRequest === requestId) {
+        status.textContent = '検索データの読み込みに失敗しました。もう一度検索してください。';
+        console.error(error);
+      }
     }
   }
+  more.addEventListener('click', renderSearchPage);
 
   async function loadArchive() {
     const app = document.getElementById('app');
     try {
-      const res = await fetch('./archive/index.json');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const { dates } = await res.json();
+      const index = await site.archiveIndex;
+      if (!index) throw new Error('Archive index unavailable');
+      const dates = index.dates.filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date));
 
       if (!dates || dates.length === 0) {
         app.innerHTML = `
@@ -420,20 +419,21 @@
           <div class="date-grid">`;
         for (const d of days) {
           const { m: dm, day, dow } = formatDateLabel(d);
-          html += `<div class="date-card">
+          html += `<div class="date-card" id="issue-${d}">
             <div class="date-display">${dm}月${day}日 <span class="day-of-week">（${dow}）</span></div>
             <div class="date-links">
-              <a class="date-link" href="./index.html?date=${d}">📰 ニュース</a>
-              <a class="date-link" href="./features.html?date=${d}">📖 特集記事</a>
-            </div>
+              ${['news', 'features', 'market'].filter(kind => site.hasIssue(index, d, kind))
+              .map(kind => `<a class="date-link" href="${site.issueUrl(kind, d)}">${site.mark(kind)}</a>`).join('')}
+          </div>
           </div>`;
         }
         html += `</div></div>`;
       }
 
       app.innerHTML = html;
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
     } catch (err) {
-      app.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:60px 0;">読み込みに失敗しました: ${err.message}</p>`;
+      app.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:60px 0;">読み込みに失敗しました: ${escapeHtml(err.message)}</p>`;
     }
   }
 
@@ -451,6 +451,14 @@
     else url.searchParams.delete('q');
     window.history.replaceState({}, '', url);
     searchArchive(query);
+  });
+  searchInput.addEventListener('input', () => {
+    if (!searchInput.value.trim()) {
+      const url = new URL(location.href);
+      url.searchParams.delete('q');
+      history.replaceState({}, '', url);
+      searchArchive('');
+    }
   });
   if (initialQuery) searchArchive(initialQuery);
 </script>

@@ -1,0 +1,107 @@
+(() => {
+  const categories = {
+    'Lease Market': 'lease', 'Fleet & Orders': 'fleet', 'Airline Finance': 'finance',
+    Regulations: 'regulation', Geopolitics: 'geopolitics', Sustainability: 'sustainability',
+  };
+  const { esc, mark } = site;
+  const app = document.getElementById('app');
+  const headline = article => article.title_ja || article.title;
+  function excerpt(text) {
+    const sentence = text?.split(/(?<=。)\s*/)[0] || '';
+    const characters = Array.from(sentence);
+    return characters.length > 92 ? characters.slice(0, 92).join('') + '…' : sentence;
+  }
+  const shortSummary = article => article.short_summary || excerpt(article.summary);
+  const shortImpact = article => article.short_lease_impact || excerpt(article.lease_impact);
+
+  function card(article, index) {
+    const source = site.sourceUrl(article.url);
+    const category = Object.hasOwn(categories, article.category) ? mark(categories[article.category]) : esc(article.category);
+    const sections = [
+      ['要約全文', article.summary], ['背景', article.background],
+      ['業界への影響（AI分析）', article.why_it_matters], ['リースへの影響（AI分析）', article.lease_impact],
+    ];
+    return `<article class="news-card" id="news-${index}" data-category="${esc(article.category)}">
+      <p class="news-meta">${category} · ${esc(article.source)}${article.published_at ? ` · ${esc(article.published_at.slice(0, 10))}` : ''}</p>
+      <h2 tabindex="-1">${esc(headline(article))}</h2>
+      ${shortSummary(article) ? `<p><strong>${mark('facts')}</strong> ${esc(shortSummary(article))}</p>` : ''}
+      ${shortImpact(article) ? `<p><strong>${mark('impact')}</strong> ${esc(shortImpact(article))}</p>` : ''}
+      ${source ? `<a class="original-link" href="${esc(source)}" target="_blank" rel="noopener">${mark('original')} ↗</a>` : ''}
+      ${sections.some(([, text]) => text) ? `<details>
+        <summary>${mark('details')}</summary>
+        ${sections.filter(([, text]) => text).map(([label, text]) => `<h3>${label}</h3><p>${esc(text)}</p>`).join('')}
+      </details>` : ''}
+    </article>`;
+  }
+
+  function render(data) {
+    const brief = data.todays_brief || [];
+    const articles = [];
+    const positions = new Map();
+    for (const article of [...brief, ...Object.values(data.categories || {}).flat()]) {
+      const key = article.url || article.title;
+      if (!positions.has(key)) {
+        positions.set(key, articles.length);
+        articles.push(article);
+      }
+    }
+    if (!articles.length) {
+      app.textContent = 'ニュースがありません。';
+      return;
+    }
+
+    const filters = [['', 'all'], ...Object.entries(categories)];
+    const counts = new Map();
+    for (const article of articles) counts.set(article.category, (counts.get(article.category) || 0) + 1);
+    app.innerHTML = `
+      <div class="news-filters" aria-label="カテゴリー">
+        ${filters.map(([category, label]) => {
+          const count = category ? counts.get(category) || 0 : articles.length;
+          return `<button type="button" data-filter="${esc(category)}" aria-pressed="${!category}" ${count ? '' : 'disabled'}>${mark(label)} <span>${count}</span></button>`;
+        }).join('')}
+      </div>
+      ${brief.length ? `<details class="news-brief"><summary>${mark('brief')} (${brief.length})</summary>
+        <ul>${brief.map(article => {
+          const index = positions.get(article.url || article.title);
+          return `<li><a class="brief-link" href="#news-${index}" data-article="${index}">${esc(headline(article))}</a>
+            <p>${esc(shortSummary(article))}</p></li>`;
+        }).join('')}</ul></details>` : ''}
+      <div class="article-list">${articles.map(card).join('')}</div>`;
+
+    const buttons = [...app.querySelectorAll('[data-filter]')];
+    const cards = [...app.querySelectorAll('.news-card')];
+    function filter(category) {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+      for (const element of cards) element.hidden = Boolean(category && element.dataset.category !== category);
+    }
+    function openArticle(index) {
+      const element = cards[index];
+      if (!element) return;
+      if (element.hidden) filter('');
+      const details = element.querySelector('details');
+      if (details) details.open = true;
+      element.querySelector('h2').focus({ preventScroll: true });
+      element.scrollIntoView({ block: 'start' });
+    }
+    for (const button of buttons) button.addEventListener('click', () => filter(button.dataset.filter));
+    for (const link of app.querySelectorAll('.brief-link')) {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const index = Number(link.dataset.article);
+        history.replaceState(null, '', site.articleLink(new URLSearchParams(location.search).get('date'), articles[index].url || articles[index].title));
+        openArticle(index);
+      });
+    }
+    function openFromHash() {
+      const key = new URLSearchParams(location.hash.slice(1)).get('article');
+      if (positions.has(key)) openArticle(positions.get(key));
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  }
+
+  site.loadIssue('news', './news.json').then(render).catch(error => {
+    console.error(error);
+    app.textContent = 'ニュースの読み込みに失敗しました。';
+  });
+})();

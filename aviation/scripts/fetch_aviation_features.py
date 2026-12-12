@@ -9,6 +9,8 @@ import requests
 import feedparser
 import trafilatura
 from openai import OpenAI
+
+from ai_errors import CreditsExhausted, check_rate_limit
 from datetime import datetime, timezone, timedelta
 
 JST          = timezone(timedelta(hours=9))
@@ -176,6 +178,7 @@ def select_and_summarize(candidates):
         indices = result.get("selected_indices", [])[:5]
         selected = [candidates[i] for i in indices if i < len(candidates)]
     except Exception as e:
+        check_rate_limit(e)
         print(f"[選定エラー] {e}")
         selected = candidates[:5]
 
@@ -252,6 +255,7 @@ def select_and_summarize(candidates):
             })
             print(f"  ✓ 執筆完了: {result.get('title_ja', '')[:40]}")
         except Exception as e:
+            check_rate_limit(e)
             print(f"  ✗ 執筆失敗 '{art['title'][:50]}': {e}")
 
     return features
@@ -293,4 +297,8 @@ if __name__ == "__main__":
     if not api_key:
         print("Error: OPENAI_API_KEY environment variable not set or empty.")
         sys.exit(1)
-    main()
+    try:
+        main()
+    except CreditsExhausted as error:
+        print(f"::error::{error}")
+        sys.exit(42)

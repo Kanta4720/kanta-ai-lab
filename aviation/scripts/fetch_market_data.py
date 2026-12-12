@@ -13,6 +13,7 @@
 import json
 import math
 import os
+import csv
 import requests
 import yfinance as yf
 from datetime import datetime, timezone, timedelta
@@ -116,46 +117,28 @@ def fetch_fx(info):
 
 
 def fetch_euribor_3m():
-    try:
-        url = (
-            "https://data-api.ecb.europa.eu/service/data/"
-            "FM/B.U2.EUR.RT0.MM.EURIBOR3MD_.HSTA"
-            "?format=jsondata&lastNObservations=2"
-        )
-        resp = requests.get(url, timeout=15, headers={"Accept": "application/json"})
-        data = resp.json()
-        obs     = data["dataSets"][0]["series"]["0:0:0:0:0:0"]["observations"]
-        keys    = sorted(obs.keys(), key=int)
-        val_now  = float(obs[keys[-1]][0])
-        val_prev = float(obs[keys[-2]][0]) if len(keys) >= 2 else None
-        periods  = data["structure"]["dimensions"]["observation"][0]["values"]
-        date_str = periods[int(keys[-1])]["id"]
-        return {
-            "name":   "EURIBOR 3M",
-            "value":  round(val_now, 3),
-            "unit":   "%",
-            "change": round(val_now - val_prev, 3) if val_prev else None,
-            "date":   date_str,
-        }
-    except Exception as e:
-        print(f"  [SKIP] EURIBOR 3M: {e}")
-        return None
+    url = "https://data-api.ecb.europa.eu/service/data/FM/M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA"
+    response = requests.get(url, params={"format": "csvdata", "lastNObservations": 2}, timeout=15)
+    response.raise_for_status()
+    observations = sorted(
+        (row["TIME_PERIOD"], float(row["OBS_VALUE"]))
+        for row in csv.DictReader(response.text.splitlines())
+        if row.get("OBS_VALUE")
+    )
+    date, value = observations[-1]
+    datetime.strptime(date, "%Y-%m")
+    change = value - observations[-2][1] if len(observations) >= 2 else None
+    return {"name": "EURIBOR 3M", "frequency": "monthly", "value": value, "change": change, "unit": "%", "date": date}
 
 
 def fetch_sofr():
-    try:
-        url  = "https://markets.newyorkfed.org/api/rates/sofr/last/1.json"
-        data = requests.get(url, timeout=10).json()
-        rate = data["refRates"][0]
-        return {
-            "name":  "SOFR",
-            "value": round(float(rate["percentRate"]), 2),
-            "unit":  "%",
-            "date":  rate["effectiveDate"],
-        }
-    except Exception as e:
-        print(f"  [SKIP] SOFR: {e}")
-        return None
+    url = "https://markets.newyorkfed.org/api/rates/secured/sofr/last/1.json"
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    rate = response.json()["refRates"][0]
+    date = rate["effectiveDate"]
+    datetime.strptime(date, "%Y-%m-%d")
+    return {"name": "SOFR", "value": float(rate["percentRate"]), "unit": "%", "date": date}
 
 
 def fetch_yield(symbol, name):
@@ -179,7 +162,7 @@ def fetch_yield(symbol, name):
 
 
 def sanitize(obj):
-    if isinstance(obj, float) and math.isnan(obj):
+    if isinstance(obj, float) and not math.isfinite(obj):
         return None
     if isinstance(obj, dict):
         return {k: sanitize(v) for k, v in obj.items()}
@@ -188,44 +171,50 @@ def sanitize(obj):
     return obj
 
 
+def collect(entries, fetch, field):
+    results = []
+    for entry in entries:
+        try:
+            record = sanitize(fetch(entry))
+        except (requests.RequestException, KeyError, ValueError, IndexError, TypeError) as error:
+            print(f"  [SKIP] {entry['name']}: {error}")
+            record = None
+        available = record is not None and isinstance(record.get(field), (int, float))
+        print(f"  [{'OK' if available else 'UNAVAILABLE'}] {entry['name']}")
+        results.append(record if available else {**entry, field: None, "status": "unavailable"})
+    return results
+
+
 def main():
-    print("マーケットデータ取得中...")
-
-    lessor_stocks  = [r for t in LESSOR_STOCKS  for r in [fetch_stock(t)]    if r]
-    airline_stocks = [r for t in AIRLINE_STOCKS for r in [fetch_stock(t)]    if r]
-    mfr_stocks     = [r for t in MFR_STOCKS     for r in [fetch_stock(t)]    if r]
-    commodities    = [r for t in COMMODITY_TICKERS for r in [fetch_commodity(t)] if r]
-
-    rates = []
-    for fn in [fetch_sofr,
-               fetch_euribor_3m,
-               lambda: fetch_yield("^TNX", "米10年債"),
-               lambda: fetch_yield("^IRX", "米3ヶ月債")]:
-        r = fn()
-        if r:
-            rates.append(r)
-
-    fx_rates = [r for t in FX_TICKERS for r in [fetch_fx(t)] if r]
-
-    now    = datetime.now(JST).strftime("%Y-%m-%d %H:%M")
-    output = {
-        "updated_at_jst": now,
-        "lessor_stocks":  lessor_stocks,
-        "airline_stocks": airline_stocks,
-        "mfr_stocks":     mfr_stocks,
-        "commodities":    commodities,
-        "rates":          rates,
-        "fx_rates":       fx_rates,
+    rates = [
+        {"name": "SOFR", "unit": "%", "fetch": fetch_sofr},
+        {"name": "EURIBOR 3M", "frequency": "monthly", "unit": "%", "fetch": fetch_euribor_3m},
+        {"name": "米10年債", "unit": "%", "fetch": lambda: fetch_yield("^TNX", "米10年債")},
+        {"name": "米3ヶ月債", "unit": "%", "fetch": lambda: fetch_yield("^IRX", "米3ヶ月債")},
+    ]
+    groups = {
+        "lessor_stocks": collect(LESSOR_STOCKS, fetch_stock, "price"),
+        "airline_stocks": collect(AIRLINE_STOCKS, fetch_stock, "price"),
+        "mfr_stocks": collect(MFR_STOCKS, fetch_stock, "price"),
+        "commodities": collect(COMMODITY_TICKERS, fetch_commodity, "price"),
+        "fx_rates": collect(FX_TICKERS, fetch_fx, "price"),
+        "rates": collect(rates, lambda rate: rate["fetch"](), "value"),
     }
+    total = sum(record.get("status") != "unavailable" for group in groups.values() for record in group)
+    if total == 0:
+        print("::warning::マーケット指標を取得できませんでした。前回のデータを保持します。")
+        return 3
 
-    script_dir  = os.path.dirname(os.path.abspath(__file__))
+    for record in groups["rates"]:
+        record.pop("fetch", None)
+    output = {"updated_at_jst": datetime.now(JST).strftime("%Y-%m-%d %H:%M"), **groups}
+    script_dir = os.path.dirname(os.path.abspath(__file__))
     output_path = os.path.join(os.path.dirname(script_dir), "market_data.json")
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(sanitize(output), f, ensure_ascii=False, indent=2)
-
-    total = len(lessor_stocks) + len(airline_stocks) + len(mfr_stocks) + len(commodities) + len(rates)
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(output, file, ensure_ascii=False, indent=2, allow_nan=False)
     print(f"Done. {total} items saved → {output_path}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

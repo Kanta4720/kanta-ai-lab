@@ -36,7 +36,8 @@
     [data-theme="light"] header { background: rgba(240,245,251,0.97); }
     [data-theme="light"] .logo-area h1 { color: #0d1e30; }
     [data-theme="light"] .hero { background: linear-gradient(135deg, #0f2a5a 0%, #1a4a9a 50%, #1a6fdb 100%); }
-    [data-theme="light"] .metric-card { box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    [data-theme="light"] .metric-card {
+      overflow-wrap: anywhere; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -196,7 +197,7 @@
       white-space: nowrap;
     }
     .section-line { flex: 1; height: 1px; background: var(--border); }
-    .section-note { font-size: 0.65rem; color: var(--text-muted); white-space: nowrap; }
+    .section-note { font-size: 0.65rem; color: var(--text-muted); }
 
     /* ===== Metric cards grid ===== */
     .metric-grid {
@@ -284,11 +285,12 @@
       .header-inner { padding: 10px 16px; }
       nav a { padding: 11px 14px; font-size: 0.82rem; }
       main { padding: 20px 14px 60px; }
-      .metric-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .mc-price { font-size: 1.1rem; }
       .metric-card { padding: 12px 12px; }
     }
   </style>
+  <link rel="stylesheet" href="./site.css">
 </head>
 <body>
 
@@ -300,26 +302,23 @@
       <p>AIRCRAFT LEASING INDUSTRY · AI-POWERED DAILY BRIEF</p>
     </div>
     <div class="header-right">
-      <div class="update-time" id="update-time"></div>
-      <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
-        <span id="theme-icon">☀</span>
-        <span id="theme-label">ライト</span>
-      </button>
+      <button class="theme-toggle" id="lang-toggle" type="button" aria-label="メニューの表示言語">JA</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="テーマ切替">🌙</button>
     </div>
   </div>
 </header>
 
-<nav>
-  <div class="nav-inner">
-    <a href="./index.html">📰 ニュース</a>
-    <a href="./features.html">📖 特集記事</a>
-    <a href="./market.html" class="active">📊 マーケット</a>
-    <a href="./archive.html">📅 アーカイブ</a>
-  </div>
-</nav>
+<nav><div class="nav-inner">
+    <a href="./index.html" data-route="news" data-label="news">ニュース</a>
+    <a href="./features.html" data-route="features" data-label="features">特集</a>
+    <a href="./market.html" data-route="market" data-label="market" class="active" aria-current="page">市場</a>
+    <a href="./archive.html" data-route="archive" data-label="archive">過去号</a>
+</div></nav>
 </div>
 
 <div id="date-nav"></div>
+<p id="update-time"></p>
+<p id="issue-notice" role="status"></p>
 
 <div class="hero">
   <div class="hero-label">MARKET DATA</div>
@@ -333,42 +332,25 @@
 
 <footer>
   Aviation Lease Intelligence — AI-Powered Daily Brief<br>
-  株価は前日終値。原油はNYMEX先物。データはyfinance / NY Fedより取得。投資判断の根拠には使用しないでください。
+  データは Yahoo Finance、NY Fed、ECB から取得。投資判断の根拠には使用しないでください。
 </footer>
 
+<script src="./site.js"></script>
 <script>
-  // Theme
-  const saved = localStorage.getItem('aviation-theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
-  function updateThemeBtn() {
-    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
-    document.getElementById('theme-icon').textContent  = dark ? '☀' : '🌙';
-    document.getElementById('theme-label').textContent = dark ? 'ライト' : 'ダーク';
-  }
-  updateThemeBtn();
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    const cur  = document.documentElement.getAttribute('data-theme');
-    const next = cur === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('aviation-theme', next);
-    updateThemeBtn();
-  });
-
-  // ---- Formatting helpers ----
   function fmtPrice(price, currency) {
-    if (price === null || price === undefined) return '—';
+    if (!Number.isFinite(price)) return '—';
     if (currency === 'JPY') return '¥' + price.toLocaleString('ja-JP');
     if (currency === 'HKD') return 'HK$' + price.toFixed(2);
     if (currency === 'EUR') return '€'   + price.toFixed(2);
     return '$' + price.toFixed(2);
   }
 
-  function changeHtml(pct, abs, unit) {
-    if (pct === null && abs === null) return '';
-    const val = pct !== null ? pct : abs;
-    const label = pct !== null
-      ? (pct > 0 ? '+' : '') + pct.toFixed(2) + '%'
-      : (abs > 0 ? '+' : '') + abs.toFixed(3) + 'pt';
+  function changeHtml(pct, abs) {
+    const percentage = Number.isFinite(pct);
+    const val = percentage ? pct : abs;
+    if (!Number.isFinite(val)) return '';
+    const label = (val > 0 ? '+' : '') + val.toFixed(percentage ? 2 : 3) +
+      (percentage ? '%' : 'pt');
     const cls  = val > 0 ? 'up' : val < 0 ? 'down' : 'flat';
     const arrow = val > 0 ? '▲' : val < 0 ? '▼' : '—';
     return `<div class="mc-change ${cls}"><span class="mc-arrow">${arrow}</span>${label}</div>`;
@@ -380,13 +362,18 @@
     );
   }
 
+  function observation(value, format) {
+    if (!Number.isFinite(value)) return `— <small>${site.mark('unavailable')}</small>`;
+    return format(value);
+  }
+
   // ---- Card builders ----
   function stockCard(s) {
     return `<div class="metric-card">
       <div class="mc-symbol">${esc(s.symbol)}</div>
       <div class="mc-name">${esc(s.name)}</div>
-      <div class="mc-price">${fmtPrice(s.price, s.currency)}</div>
-      ${changeHtml(s.change_pct, null, null)}
+      <div class="mc-price">${observation(s.price, value => fmtPrice(value, s.currency))}</div>
+      ${changeHtml(s.change_pct)}
       <div class="mc-date">${esc(s.date || '')}</div>
     </div>`;
   }
@@ -396,8 +383,8 @@
     return `<div class="metric-card rate">
       <div class="mc-symbol">${esc(r.unit)}</div>
       <div class="mc-name">${esc(r.name)}</div>
-      <div class="mc-price">${r.value.toFixed(2)}<span class="mc-unit">%</span></div>
-      ${changeHtml(null, chg, 'pt')}
+      <div class="mc-price">${observation(r.value, value => value.toFixed(2) + '%')}</div>
+      ${changeHtml(null, chg)}
       <div class="mc-date">${esc(r.date || '')}</div>
     </div>`;
   }
@@ -406,8 +393,8 @@
     return `<div class="metric-card">
       <div class="mc-symbol">${esc(c.unit)}</div>
       <div class="mc-name">${esc(c.name)}</div>
-      <div class="mc-price">$${c.price.toFixed(2)}</div>
-      ${changeHtml(c.change_pct, null, null)}
+      <div class="mc-price">${observation(c.price, value => '$' + value.toFixed(2))}</div>
+      ${changeHtml(c.change_pct)}
       <div class="mc-date">${esc(c.date || '')}</div>
     </div>`;
   }
@@ -417,8 +404,8 @@
     return `<div class="metric-card">
       <div class="mc-symbol">${esc(f.symbol)}</div>
       <div class="mc-name">${esc(f.name)}</div>
-      <div class="mc-price">${f.price.toFixed(dp)}</div>
-      ${changeHtml(f.change_pct, null, null)}
+      <div class="mc-price">${observation(f.price, value => value.toFixed(dp))}</div>
+      ${changeHtml(f.change_pct)}
       <div class="mc-date">${esc(f.date || '')}</div>
     </div>`;
   }
@@ -435,68 +422,35 @@
     </div>`;
   }
 
-  // ---- Date nav ----
-  function renderDateNav(currentDate, dates) {
-    const el = document.getElementById('date-nav');
-    if (!el) return;
-    if (dates.length === 0 && !currentDate) { el.style.display = 'none'; return; }
-
-    const idx = currentDate ? dates.indexOf(currentDate) : -1;
-    const prevDate = currentDate ? (dates[idx + 1] || null) : (dates[0] || null);
-    const nextDate = currentDate ? (idx > 0 ? dates[idx - 1] : null) : null;
-
-    const fmt = d => { if (!d) return '最新'; const [y,m,dd] = d.split('-').map(Number); return `${y}年${m}月${dd}日`; };
-    const prevHtml = prevDate
-      ? `<a class="date-nav-btn" href="./market.html?date=${prevDate}">← 前の日</a>`
-      : `<span class="date-nav-btn disabled">← 前の日</span>`;
-    const nextHtml = currentDate
-      ? (nextDate
-          ? `<a class="date-nav-btn" href="./market.html?date=${nextDate}">次の日 →</a>`
-          : `<a class="date-nav-btn" href="./market.html">最新へ →</a>`)
-      : `<span class="date-nav-btn disabled">次の日 →</span>`;
-
-    el.innerHTML = `<div class="date-nav">
-      ${prevHtml}
-      <span class="date-nav-current">${fmt(currentDate)}</span>
-      ${nextHtml}
-      <span class="date-nav-archive"><a href="./archive.html">📅 一覧</a></span>
-    </div>`;
-  }
-
-  // ---- Load & render ----
   async function loadMarket() {
     const app = document.getElementById('app');
-    const params    = new URLSearchParams(window.location.search);
-    const rawDate   = params.get('date');
-    const dateParam = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : null;
-    const jsonUrl   = dateParam ? `./archive/market_${dateParam}.json` : './market_data.json';
-
-    fetch('./archive/index.json').then(r => r.json()).then(d => {
-      renderDateNav(dateParam, d.dates || []);
-    }).catch(() => renderDateNav(dateParam, []));
-
     try {
-      const res = await fetch(jsonUrl);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const d = await res.json();
-
-      document.getElementById('update-time').textContent = `更新: ${d.updated_at_jst || ''}`;
+      const d = await site.loadIssue('market', './market_data.json');
+      const groups = [d.lessor_stocks, d.airline_stocks, d.mfr_stocks, d.rates, d.fx_rates, d.commodities];
+      if (!groups.some(group => group?.length)) {
+        app.innerHTML = '<p class="error-msg">マーケットデータがありません。</p>';
+        return;
+      }
+      const rates = [...(d.rates || [])];
+      for (const name of ['SOFR', 'EURIBOR 3M']) {
+        if (!rates.some(rate => rate.name === name)) rates.push({ name, unit: '%' });
+      }
 
       const html =
-        section('リース会社株', 'NYSE前日終値',
+        section('リース会社株', '各指標の基準日時点',
           (d.lessor_stocks  || []).map(stockCard).join('')) +
-        section('主要航空株', 'NYSE / 東証前日終値',
+        section('主要航空株', '各指標の基準日時点',
           (d.airline_stocks || []).map(stockCard).join('')) +
-        section('製造会社株', 'NYSE / Euronext前日終値',
+        section('製造会社株', '各指標の基準日時点',
           (d.mfr_stocks     || []).map(stockCard).join('')) +
-        section('金利・レート', 'SOFR: NY Fed / EURIBOR: ECB / 米国債: CBOE',
-          (d.rates          || []).map(rateCard).join('')) +
-        section('為替', '前営業日終値',
+        section('金利・レート', 'SOFR: NY Fed / EURIBOR: ECB（月平均） / 米国債: CBOE',
+          rates.map(rateCard).join('')) +
+        section('為替', '各指標の基準日時点',
           (d.fx_rates       || []).map(fxCard).join('')) +
-        section('原油先物', 'NYMEX前日終値（航空燃料コストの代替指標）',
+        section('原油先物', '航空燃料コストの代替指標',
           (d.commodities    || []).map(commodityCard).join('')) +
         `<div class="disclaimer">
-          ※ 株価・金利・為替は前営業日終値。原油はNYMEX先物。<br>
+          ※ 基準日は指標によって異なります。<br>
           本データは情報提供のみを目的としており、投資判断の根拠への使用はご遠慮ください。
         </div>`;
 
