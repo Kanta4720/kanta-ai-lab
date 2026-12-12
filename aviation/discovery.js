@@ -8,13 +8,14 @@
   } catch {
     // The card can still be closed when browser storage is unavailable.
   }
-  if (dismissed === today) return;
 
   try {
     const response = await fetch('./discovery.json');
     if (!response.ok) return;
     const { date, article } = await response.json();
     if (date !== today || !article || !Array.isArray(article.story)) return;
+    const identity = date + '/' + article.topic_key;
+    if (dismissed === identity) return;
     const source = site.sourceUrl(article.source_url);
     if (!source) return;
     const { esc, mark } = site;
@@ -30,7 +31,7 @@
       </section>`;
     panel.querySelector('button').addEventListener('click', () => {
       try {
-        localStorage.setItem('aviation-discovery-dismissed', date);
+        localStorage.setItem('aviation-discovery-dismissed', identity);
       } catch {
         // Dismissal still works for this page view.
       }
