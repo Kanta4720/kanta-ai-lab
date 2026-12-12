@@ -4,6 +4,9 @@
 import os
 import json
 import sys
+import re
+import math
+from concurrent.futures import ThreadPoolExecutor
 import requests
 from openai import OpenAI
 
@@ -93,15 +96,38 @@ def fetch_candidates():
     return candidates
 
 
+def prepare_feature(candidate):
+    """Only use substantial article text that is available to the reader."""
+    content = fetch_full_content(candidate["url"]) or ""
+    if re.search(r"subscribe to continue reading|subscription required|会員限定記事|続きを読むには会員登録", content, re.I):
+        print(f"[特集対象外] 本文の購読が必要: {candidate['title']}")
+        return None
+    # Japanese text carries more information per character than English text.
+    japanese = len(re.findall(r"[\u3040-\u30ff\u4e00-\u9fff]", content)) > len(content) / 4
+    if len(content.strip()) < (600 if japanese else 1000):
+        print(f"[特集対象外] 詳細な本文が不足: {candidate['title']}")
+        return None
+    return {**candidate, "content": content}
+
+
 def select_and_summarize(candidates):
-    """AI で面白い記事を3〜5本選び、日本語要約を生成する"""
+    """本文を検証した候補から最大3本の読み応えある特集を作る"""
     if not candidates:
         return []
 
-    # 候補リストを AI に渡して選定
-    listing = [f"{i}: [{c['source']}] {c['title']}" for i, c in enumerate(candidates)]
-    select_prompt = f"""以下の航空業界ニュース候補から、航空業界に興味を持つ読者にとって「面白い・知識が深まる・驚きがある」記事を最大5本選んでください。
-航空機リース・機材価値・航空会社の経営や技術の背景を掘り下げた記事を優先し、同じ話題の重複を避けてください。
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        candidates = [article for article in pool.map(prepare_feature, candidates) if article]
+    if not candidates:
+        return []
+    # Select from article text, so titles and teasers alone cannot drive selection.
+    listing = [
+        f"{i}: [{article['source']}] {article['title']}\n{article['content'][:1800]}"
+        for i, article in enumerate(candidates)
+    ]
+    select_prompt = f"""以下の航空業界ニュース候補から、航空業界に興味を持つ読者にとって「面白い・知識が深まる・驚きがある」記事を最大3本選んでください。
+航空技術、機体設計、航空史、人材、航空会社の戦略、機材市場から、読後に新しい知識が得られる解説を選ぶ。
+具体的な事例や数字、仕組みを説明できる材料のある記事を優先する。速報や短い企業発表だけで構成しない。
+リース以外のテーマも含め、同じ話題の重複は避ける。
 結果はJSON形式で返してください。
 
 候補リスト:
@@ -119,12 +145,12 @@ def select_and_summarize(candidates):
             ],
         )
         result  = json.loads(resp.choices[0].message.content)
-        indices = result.get("selected_indices", [])[:5]
-        selected = editorial_selection(candidates, indices)
+        indices = result.get("selected_indices", [])
+        selected = editorial_selection(candidates, indices)[:3]
     except Exception as e:
         check_rate_limit(e)
         print(f"[選定エラー] {e}")
-        selected = editorial_selection(candidates, range(len(candidates)))
+        selected = editorial_selection(candidates, range(len(candidates)))[:3]
 
     print(f"[選定] {len(selected)} 本を選択")
 
@@ -132,21 +158,17 @@ def select_and_summarize(candidates):
     features = []
     for art in selected:
         content = art["content"]
-        full = fetch_full_content(art["url"])
-        if full and len(full) > len(content):
-            content = full
-
-        if len(content.strip()) < 200:
-            continue
 
         summary_prompt = f"""以下の航空業界記事を、日本語の雑誌特集記事として書き直し、JSON形式で出力してください。
 
 記事タイトル: {art['title']}
 記事内容:
-{content[:6000]}
+{content[:16000]}
 
 【出力要件】
-本文にある情報を根拠にし、情報が足りない場合は指定の文字数より正確さを優先。企業発表や予測は事実と区別する。
+読者が何が起きたかに加え、仕組み・背景・業界への意味を理解できる特集にする。
+本文・分析・見通しを合わせて目安900〜1400字。具体例や数字を読み解き、因果関係と比較を説明する。根拠に乏しい場合は publishable を false にする。
+原文で確認できた事実と、そこから導く独自分析は区別する。企業発表や予測を実績として書かない。
 数字・企業名・日付・固有名詞・技術用語を積極的に使い、表面的な言い換えは不可。
 記事の取得状況や「原文からは分からない」といった執筆過程の説明は書かない。
 未公表の条件が読者の判断を左右する場合は、何を注視すべきかとその理由を具体的に述べる。根拠のある見通しがなければ outlook は空文字にする。
@@ -156,14 +178,14 @@ def select_and_summarize(candidates):
 {{
   "publishable": true,
   "title_en": "原題が日本語なら英訳、英語なら空文字",
-  "title_ja": "読者が思わず読みたくなる日本語見出し（35文字以内、数字や驚きのある表現を使う）",
+  "title_ja": "何が読み解けるかが伝わる日本語見出し（35文字以内、誇張はしない）",
   "lead": "【2〜3文】記事の核心を伝える導入文。何が起きたか・なぜ重要かを端的に示し、読者を引き込むリード文（日本語）",
-  "body": "読み手の理解に必要な具体的な事実・背景を段落ごとに整理した本文。文数を埋めるために一般論を追加しない。段落は改行（\\n）で区切ること（日本語）",
-  "analysis": "本文の事実から導ける具体的な業界への影響（日本語）。新しい論点がなければ空文字",
+  "body": "600〜900字を目安に、3〜5段落。固有の事例・技術・数字を用い、何が変わり、なぜそうなるかを説明する。リードの言い換えや原文の逐語訳を避ける。段落は改行（\\n）で区切ること（日本語）",
+  "analysis": "200〜350字を目安に、本文の事実から読み解ける業界への影響、比較、利害関係を説明する（日本語）。推測は可能性と明示",
   "outlook": "【2〜3文】今後の見通し。今後起こりうる展開・注目すべきマイルストーン・読者が何に注目すべきかを具体的に書く（日本語）",
   "key_points": ["要点が複数ある場合のみ、短い日本語で記載。本文が短い場合は配列を空にする"],
   "category": "Industry Analysis / Future of Aviation / Airline Strategy / Aircraft Technology / Airport & Infrastructure / People & Culture のいずれか1つ",
-  "reading_minutes": 記事全体を読むのにかかる推定分数（整数）
+  "reading_minutes": 3
 }}
 """
         try:
@@ -186,19 +208,18 @@ def select_and_summarize(candidates):
                 ],
             )
             result = json.loads(resp.choices[0].message.content)
-            if result.get("publishable") is False or not result.get("body", "").strip():
+            if result.get("publishable") is not True or len(result.get("body", "").strip()) < 450:
                 continue
             features.append({
                 "title":           result.get("title_ja", art["title"]),
-                "publishable": true,
-  "title_en":        result.get("title_en", ""),
+                "title_en":        result.get("title_en", ""),
                 "source_type":     art.get("source_type", "media"),
                 "original_title":  art["title"],
                 "source":          art["source"],
                 "url":             art["url"],
                 "published_at":    art["published_at"],
                 "category":        result.get("category", "Industry Analysis"),
-                "reading_minutes": result.get("reading_minutes", 5),
+                "reading_minutes": max(1, math.ceil(sum(len(result.get(key, "")) for key in ("lead", "body", "analysis", "outlook")) / 500)),
                 "lead":            result.get("lead", ""),
                 "body":            result.get("body", ""),
                 "analysis":        result.get("analysis", ""),

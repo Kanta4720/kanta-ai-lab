@@ -1,5 +1,10 @@
 const site = (() => {
   const labels = {
+    byCategory: ['カテゴリ別ニュース', 'News by category'],
+    noCategoryNews: ['この号には、このカテゴリの記事はありません。', 'No articles in this category for this issue.'],
+    lease: ['リース市場', 'Lease market'], fleet: ['機材・発注', 'Fleet & orders'],
+    finance: ['航空会社財務', 'Airline finance'], regulation: ['規制・安全', 'Regulation'],
+    geopolitics: ['地政学', 'Geopolitics'], sustainability: ['持続可能性', 'Sustainability'],
     skip: ['本文へ移動', 'Skip to content'],
     indexTitle: ['航空機リースニュース', 'Aircraft leasing news'],
     featuresTitle: ['航空業界の特集記事', 'Aviation in depth'],

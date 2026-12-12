@@ -120,7 +120,13 @@ def select_candidates(articles, *, features=False):
             r"airline|aircraft|aviation|airbus|boeing|aercap|avolon|airway|airport|airspace|airworthiness", title, re.I
         ):
             continue
-        score = 3 if LEASE.search(title) else 2 if BUSINESS.search(title) else 0
+        if features:
+            score = 3 if re.search(
+                r"\b(?:why|how|analysis|explainer|history|design|technology|strategy|economics)\b|なぜ|仕組み|歴史|設計|技術|戦略",
+                title, re.I
+            ) else 1
+        else:
+            score = 3 if LEASE.search(title) else 2 if BUSINESS.search(title) else 0
         if not features and not score:
             continue
         ranked.append((score, official, date, item))

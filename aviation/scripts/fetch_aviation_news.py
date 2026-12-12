@@ -266,10 +266,10 @@ def main():
     print(f"[INFO] 合計 {len(processed)} 件の記事を処理しました。")
 
     processed.sort(key=lambda article: article["published_at"], reverse=True)
-    # 重要記事だけを日次号に収録する
+    # 上部の重要記事と下部のカテゴリ別ニュースを生成する
     todays_brief = select_top5(processed)
     categories = {cat: [] for cat in CATEGORIES}
-    for art in todays_brief:
+    for art in processed:
         if art["category"] in categories:
             categories[art["category"]].append(art)
 

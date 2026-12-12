@@ -250,3 +250,16 @@ details[open] > summary::after { content: '−'; }
   }
   @keyframes reveal { from { opacity: 0; transform: translateY(4px); } }
 }
+
+.category-news { margin-top: 2.5rem; border-top: 1px solid var(--brass); padding-top: 1.25rem; }
+.category-news > h2 { font-size: 1.2rem; margin-bottom: .85rem; }
+.category-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.category-buttons button {
+  min-height: 44px;
+  padding: .45rem .75rem;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+  font-size: .9rem;
+}
+.category-buttons button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#category-status:not(:empty) { margin-top: 1rem; color: var(--muted); }
