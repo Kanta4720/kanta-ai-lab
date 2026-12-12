@@ -150,5 +150,18 @@
       "change_pct": 0.053,
       "date": "2026-12-11"
     }
+  ],
+  "jet_fuel": [
+    {
+      "name": "ジェット燃料",
+      "symbol": "DJFUELUSGULF",
+      "unit": "USD/gal",
+      "source": "EIA / FRED",
+      "source_url": "https://fred.stlouisfed.org/series/DJFUELUSGULF",
+      "region": "米国ガルフコースト",
+      "price": 2.958,
+      "date": "2026-12-08",
+      "change_pct": 1.44
+    }
   ]
 }

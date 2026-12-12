@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>マーケット | Aviation Lease Intelligence</title>
-  <meta name="description" content="航空機リース業界の主要指標。リース会社株価・航空会社株・原油・金利をリアルタイムで確認。">
+  <title>マーケット | Tailwind</title>
+  <meta name="description" content="航空機リース業界の主要指標。ジェット燃料・原油・ドル円を先に確認。株価と金利も基準日付きで掲載。">
+  <meta property="og:title" content="マーケット | Tailwind">
+  <meta name="twitter:title" content="マーケット | Tailwind">
   <link rel="stylesheet" href="./site.css">
 </head>
 <body>
@@ -14,7 +16,7 @@
 <header>
   <div class="header-inner">
     <a class="logo-area" href="./index.html" lang="en">
-      <h1>Aviation <i>Lease</i> <span>Intelligence</span></h1>
+      <h1>Tailwind</h1>
     </a>
     <div class="header-right">
       <button class="theme-toggle" id="lang-toggle" type="button" aria-label="英語の見出しとメニューに切り替える"><span lang="ja">日本語</span> / <span lang="en">EN</span></button>
@@ -48,8 +50,8 @@
 </main>
 
 <footer>
-  Aviation Lease Intelligence — AI-Powered Daily Brief<br>
-  データは Yahoo Finance、NY Fed、ECB から取得。投資判断の根拠には使用しないでください。
+  Tailwind — AI-Powered Daily Brief<br>
+  データは Yahoo Finance、EIA / FRED、NY Fed、ECB から取得。投資判断の根拠には使用しないでください。
 </footer>
 
 <script src="./site.js"></script>
@@ -116,12 +118,26 @@
     </div>`;
   }
 
+  function jetFuelCard(f) {
+    const source = site.sourceUrl(f.source_url);
+    return `<div class="metric-card">
+      <div class="mc-symbol">米ドル / 米ガロン</div>
+      <div class="mc-name">ジェット燃料</div>
+      <div class="mc-price">${observation(f.price, value => '$' + value.toFixed(3))}</div>
+      ${changeHtml(f.change_pct)}
+      <div class="mc-date">${esc(f.date || '')}</div>
+      <div class="mc-date">米国ガルフコースト・現物</div>
+      <div class="mc-date">${source ? `<a class="metric-source" href="${esc(source)}" target="_blank" rel="noopener">EIA / FRED ↗</a>` : 'EIA / FRED'}</div>
+    </div>`;
+  }
+
   function fxCard(f) {
-    const dp = f.symbol === 'USD/JPY' ? 2 : 4;
+    const dollarYen = f.symbol === 'USD/JPY' || f.name === 'USD/JPY';
+    const dp = dollarYen ? 2 : 4;
     return `<div class="metric-card">
       <div class="mc-symbol">${esc(f.symbol)}</div>
-      <div class="mc-name">${esc(f.name)}</div>
-      <div class="mc-price">${observation(f.price, value => value.toFixed(dp))}</div>
+      <div class="mc-name">${dollarYen ? 'ドル円（1米ドルあたり）' : esc(f.name)}</div>
+      <div class="mc-price">${observation(f.price, value => (dollarYen ? '¥' : '') + value.toFixed(dp))}</div>
       ${changeHtml(f.change_pct)}
       <div class="mc-date">${esc(f.date || '')}</div>
     </div>`;
@@ -143,7 +159,7 @@
     const app = document.getElementById('app');
     try {
       const d = await site.loadIssue('market', './market_data.json');
-      const groups = [d.lessor_stocks, d.airline_stocks, d.mfr_stocks, d.rates, d.fx_rates, d.commodities];
+      const groups = [d.jet_fuel, d.lessor_stocks, d.airline_stocks, d.mfr_stocks, d.rates, d.fx_rates, d.commodities];
       if (!groups.some(group => group?.length)) {
         app.innerHTML = '<p class="error-msg">マーケットデータがありません。</p>';
         return;
@@ -153,7 +169,22 @@
         if (!rates.some(rate => rate.name === name)) rates.push({ name, unit: '%' });
       }
 
+      const yen = (d.fx_rates || []).find(rate => rate.symbol === 'USD/JPY' || rate.name === 'USD/JPY')
+        || { symbol: 'USD/JPY', name: '米ドル/円' };
+      const otherFx = (d.fx_rates || []).filter(rate => rate !== yen);
+      const fuels = d.jet_fuel?.length ? d.jet_fuel : [{
+        source_url: 'https://fred.stlouisfed.org/series/DJFUELUSGULF',
+      }];
+      const oil = (d.commodities || []).map(item => ({
+        ...item, unit: '米ドル / バレル',
+      }));
       const html =
+        section('航空燃料', '米国の現物価格。公表に数営業日の遅れがあります',
+          fuels.map(jetFuelCard).join('')) +
+        section('原油先物', 'Brent / WTI・日次取得値',
+          oil.map(commodityCard).join('')) +
+        section('ドル円', '日次取得値',
+          fxCard(yen)) +
         section('リース会社株', '各指標の基準日時点',
           (d.lessor_stocks  || []).map(stockCard).join('')) +
         section('主要航空株', '各指標の基準日時点',
@@ -162,12 +193,10 @@
           (d.mfr_stocks     || []).map(stockCard).join('')) +
         section('金利・レート', 'SOFR: NY Fed / EURIBOR: ECB（月平均） / 米国債: CBOE',
           rates.map(rateCard).join('')) +
-        section('為替', '各指標の基準日時点',
-          (d.fx_rates       || []).map(fxCard).join('')) +
-        section('原油先物', '航空燃料コストの代替指標',
-          (d.commodities    || []).map(commodityCard).join('')) +
+        section('その他の為替', '各指標の基準日時点',
+          otherFx.map(fxCard).join('')) +
         `<div class="disclaimer">
-          ※ 基準日は指標によって異なります。<br>
+          ※ ジェット燃料は米国の地域指標です。航空会社の実際の調達価格は地域・契約・税などで異なります。基準日は各カードに表示しています。<br>
           本データは情報提供のみを目的としており、投資判断の根拠への使用はご遠慮ください。
         </div>`;
 

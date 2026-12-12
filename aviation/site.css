@@ -70,15 +70,6 @@ footer { padding: 2rem 5%; border-top: 1px solid var(--line); text-align: center
 .header-inner, .header-right, .nav-inner, .edition, .date-nav { display: flex; align-items: center; }
 .header-inner { min-height: 84px; justify-content: space-between; }
 .logo-area h1 { color: inherit; font-size: 1.7rem; font-weight: 400; letter-spacing: -.035em; line-height: 1; }
-.logo-area i { color: #ddc194; }
-.logo-area span {
-  display: block;
-  margin-top: .4rem;
-  text-align: center;
-  font: 500 .61rem/1.1 Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .39em;
-}
 .header-right { gap: 1rem; }
 .theme-toggle { min-height: 44px; min-width: 44px; }
 #lang-toggle { color: #b1bac1; font-size: .84rem; white-space: nowrap; }
@@ -200,7 +191,6 @@ details[open] > summary::after { content: '−'; }
 @media (max-width: 959px) {
   .header-inner { min-height: 60px; }
   .logo-area h1 { font-size: 1.3rem; }
-  .logo-area span { font-size: .48rem; }
   nav { position: static; transform: none; }
   .nav-inner { gap: 0; border-top: 1px solid #ffffff15; }
   nav a { flex: 1; min-height: 44px; font-size: .8rem; }
@@ -263,3 +253,33 @@ details[open] > summary::after { content: '−'; }
 }
 .category-buttons button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 #category-status:not(:empty) { margin-top: 1rem; color: var(--muted); }
+
+.metric-source { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+
+.discovery-card {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.4rem .75rem;
+  background: var(--panel);
+  border-top: 2px solid var(--brass);
+}
+.discovery-meta { padding-right: 2rem; font-size: .8rem; color: var(--brass); }
+.discovery-close {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+.discovery-card h2 { font-size: 1.3rem; margin: .6rem 0 .9rem; }
+.discovery-story { line-height: 1.85; }
+.discovery-story p { display: inline; }
+.discovery-why { margin-top: .7rem; }
+.discovery-takeaway { margin-top: .9rem; padding-left: .9rem; border-left: 2px solid var(--brass); }
+.discovery-takeaway strong { display: block; font-size: .8rem; color: var(--brass); }
+@media (max-width: 640px) {
+  .discovery-card { padding-inline: 1rem; }
+  .discovery-card h2 { font-size: 1.2rem; }
+}

@@ -100,6 +100,15 @@ jobs:
           print(f"Validation OK: features に {count} 本の記事があります。")
           EOF
 
+      - name: Generate daily aviation discovery
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        working-directory: aviation
+        run: |
+          if ! python scripts/fetch_aviation_discovery.py; then
+            echo "航空へぇネタは更新できなかったため、今日は表示を見送ります。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Archive today's data
         env:
           MARKET_UPDATED: ${{ steps.market.outputs.updated }}
@@ -120,6 +129,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add aviation/news.json aviation/features.json aviation/market_data.json aviation/archive/
           git add aviation/search-index.json
+          if [ -f aviation/discovery.json ]; then git add aviation/discovery.json; fi
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
