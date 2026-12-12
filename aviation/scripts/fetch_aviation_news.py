@@ -212,9 +212,9 @@ def select_top5(articles):
         return []
 
     listing = [f"{i}: [{a['source']} / {a['category']}] {a['title']} — {a.get('summary', '')[:80]}" for i, a in enumerate(articles)]
-    prompt  = f"""以下の航空業界ニュースから、航空機リース業界のプロにとって最重要な5件を選び、インデックス番号をJSON配列で返してください。
+    prompt  = f"""以下の航空業界ニュースから、航空機リース業界のプロにとって最重要な記事を最大5件選び、重要度順のインデックス番号をJSON配列で返してください。
 リース取引・機材動向・航空会社財務・規制リスクを重視し、同じ出来事は言語や媒体が違っても1件とする。
-同じ出来事であれば当事者や規制当局の原文を優先する。重複を避けるため5件未満でもよい。
+同じ出来事であれば当事者や規制当局の原文を優先する。重要な独立した話題に絞り、件数を埋めるためだけに追加しない。同じ記事が別の話題にも触れている場合、内容が重なる記事は1本にまとめる。
 
 ニュース一覧:
 {json.dumps(listing, ensure_ascii=False, indent=2)}
@@ -266,14 +266,12 @@ def main():
     print(f"[INFO] 合計 {len(processed)} 件の記事を処理しました。")
 
     processed.sort(key=lambda article: article["published_at"], reverse=True)
-    # Step 4: カテゴリ分類
+    # 重要記事だけを日次号に収録する
+    todays_brief = select_top5(processed)
     categories = {cat: [] for cat in CATEGORIES}
-    for art in processed:
+    for art in todays_brief:
         if art["category"] in categories:
             categories[art["category"]].append(art)
-
-    # Step 5: TOP5 選定
-    todays_brief = select_top5(processed)
 
     # Step 6: JSON 出力
     now = datetime.now(JST).strftime("%Y-%m-%d %H:%M")

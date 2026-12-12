@@ -16,15 +16,10 @@ const site = (() => {
     newer: ['次の号 →', 'Newer →'], light: ['ライト', 'Light'], dark: ['ダーク', 'Dark'],
     language: ['英語の見出しとメニューに切り替える', 'Switch headlines and menus to Japanese'],
     updated: ['最終更新', 'Last updated'], unavailable: ['取得できず', 'Unavailable'],
-    related: ['関連記事', 'Related coverage'],
-    brief: ['重要ニュース', 'Top stories'], all: ['すべて', 'All'],
     original: ['原文を読む', 'Read original'], details: ['詳細分析を見る', 'Read analysis'],
     facts: ['何が起きたか', 'What happened'], impact: ['リースへの影響（AI分析）', 'Leasing impact (AI analysis)'],
     search: ['検索', 'Search'], searchArchive: ['過去号を検索', 'Search the archive'],
     more: ['さらに表示', 'Show more'], posted: ['掲載記事を見る', 'Open article'],
-    lease: ['リース市場', 'Lease market'], fleet: ['機材・発注', 'Fleet & orders'],
-    finance: ['航空会社財務', 'Airline finance'], regulation: ['規制・安全', 'Regulation'],
-    geopolitics: ['地政学', 'Geopolitics'], sustainability: ['持続可能性', 'Sustainability'],
   };
   const routes = { news: 'index.html', features: 'features.html', market: 'market.html', archive: 'archive.html' };
   const params = new URLSearchParams(location.search);
@@ -76,13 +71,12 @@ const site = (() => {
     return prefix + esc(article.source);
   }
 
-  function headline(article, { completeExcerpt = false } = {}) {
+  function headline(article) {
     const japanese = article.title_ja || (article.original_title ? article.title : '');
     const original = article.title_en || article.original_title || article.title || japanese;
     const originalLang = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(original) ? 'ja' : 'en';
     const summary = article.short_summary || article.summary || '';
-    const legacyExcerpt = !japanese && originalLang === 'en' &&
-      (completeExcerpt ? summary.match(/^[^。]*。/)?.[0] : excerpt(summary));
+    const legacyExcerpt = !japanese && originalLang === 'en' && excerpt(summary);
     const title = japanese || (legacyExcerpt ? `要点｜${legacyExcerpt}` : original);
     const japaneseLang = japanese || legacyExcerpt ? 'ja' : originalLang;
     return `<span data-headline data-ja="${esc(title)}" data-en="${esc(original)}"
