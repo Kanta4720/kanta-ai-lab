@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "article": {
+    "title": "車いすの情報、QRコードで地上スタッフへ。",
+    "genre": "空港",
+    "topic_key": "YAFのQRコードによる車いすと電池情報の事前共有",
+    "story": [
+      "電動車いすで飛ぶときは、電池の種類や機体に載る大きさかも確認が必要なんだ。",
+      "航空会社と地上スタッフで判断が違い、困ってしまうこともある。",
+      "Your Accessible Flightという会社は、車いすや電池の情報を事前に入力できるアプリを開発している。",
+      "空港でQRコードを見せると、スタッフがその情報を確認できる仕組みだ。"
+    ],
+    "why_interesting": "出発当日に何度も説明する負担を、情報の渡し方から減らそうとしているのがおもしろい。",
+    "takeaway": "車いすの情報をQRコードで空港のスタッフに渡す仕組みが開発されているんだって。",
+    "source": "AeroTime",
+    "source_url": "https://www.aerotime.aero/articles/aviation-accessibility-passenger-dignity"
+  }
+}

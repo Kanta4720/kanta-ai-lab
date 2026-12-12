@@ -1,5 +1,6 @@
 const site = (() => {
   const labels = {
+    discoverySource: ['出典', 'Source'],
     byCategory: ['カテゴリ別ニュース', 'News by category'],
     noCategoryNews: ['この号には、このカテゴリの記事はありません。', 'No articles in this category for this issue.'],
     lease: ['リース市場', 'Lease market'], fleet: ['機材・発注', 'Fleet & orders'],

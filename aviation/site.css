@@ -265,3 +265,31 @@ details[open] > summary::after { content: '−'; }
 #category-status:not(:empty) { margin-top: 1rem; color: var(--muted); }
 
 .metric-source { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+
+.discovery-card {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.4rem .75rem;
+  background: var(--panel);
+  border-top: 2px solid var(--brass);
+}
+.discovery-meta { padding-right: 2rem; font-size: .8rem; color: var(--brass); }
+.discovery-close {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+.discovery-card h2 { font-size: 1.3rem; margin: .6rem 0 .9rem; }
+.discovery-story { line-height: 1.85; }
+.discovery-story p { display: inline; }
+.discovery-why { margin-top: .7rem; }
+.discovery-takeaway { margin-top: .9rem; padding-left: .9rem; border-left: 2px solid var(--brass); }
+.discovery-takeaway strong { display: block; font-size: .8rem; color: var(--brass); }
+@media (max-width: 640px) {
+  .discovery-card { padding-inline: 1rem; }
+  .discovery-card h2 { font-size: 1.2rem; }
+}
