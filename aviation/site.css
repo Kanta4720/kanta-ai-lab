@@ -69,3 +69,6 @@
   .news-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .news-filters button { padding-inline: .15rem; font-size: .75rem; }
 }
+
+#lang-toggle { white-space: nowrap; }
+#lang-toggle .selected-language { font-weight: 700; color: var(--text); }

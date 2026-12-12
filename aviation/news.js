@@ -3,14 +3,8 @@
     'Lease Market': 'lease', 'Fleet & Orders': 'fleet', 'Airline Finance': 'finance',
     Regulations: 'regulation', Geopolitics: 'geopolitics', Sustainability: 'sustainability',
   };
-  const { esc, mark } = site;
+  const { esc, mark, headline, excerpt } = site;
   const app = document.getElementById('app');
-  const headline = article => article.title_ja || article.title;
-  function excerpt(text) {
-    const sentence = text?.split(/(?<=。)\s*/)[0] || '';
-    const characters = Array.from(sentence);
-    return characters.length > 92 ? characters.slice(0, 92).join('') + '…' : sentence;
-  }
   const shortSummary = article => article.short_summary || excerpt(article.summary);
   const shortImpact = article => article.short_lease_impact || excerpt(article.lease_impact);
 
@@ -23,7 +17,7 @@
     ];
     return `<article class="news-card" id="news-${index}" data-category="${esc(article.category)}">
       <p class="news-meta">${category} · ${esc(article.source)}${article.published_at ? ` · ${esc(article.published_at.slice(0, 10))}` : ''}</p>
-      <h2 tabindex="-1">${esc(headline(article))}</h2>
+      <h2 tabindex="-1">${headline(article)}</h2>
       ${shortSummary(article) ? `<p><strong>${mark('facts')}</strong> ${esc(shortSummary(article))}</p>` : ''}
       ${shortImpact(article) ? `<p><strong>${mark('impact')}</strong> ${esc(shortImpact(article))}</p>` : ''}
       ${source ? `<a class="original-link" href="${esc(source)}" target="_blank" rel="noopener">${mark('original')} ↗</a>` : ''}
@@ -63,7 +57,7 @@
       ${brief.length ? `<details class="news-brief"><summary>${mark('brief')} (${brief.length})</summary>
         <ul>${brief.map(article => {
           const index = positions.get(article.url || article.title);
-          return `<li><a class="brief-link" href="#news-${index}" data-article="${index}">${esc(headline(article))}</a>
+          return `<li><a class="brief-link" href="#news-${index}" data-article="${index}">${headline(article)}</a>
             <p>${esc(shortSummary(article))}</p></li>`;
         }).join('')}</ul></details>` : ''}
       <div class="article-list">${articles.map(card).join('')}</div>`;

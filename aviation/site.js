@@ -4,7 +4,7 @@ const site = (() => {
     market: ['市場', 'Market'], archive: ['過去号', 'Archive'],
     latest: ['最新号', 'Latest issue'], older: ['← 前の号', '← Older'],
     newer: ['次の号 →', 'Newer →'], light: ['ライト', 'Light'], dark: ['ダーク', 'Dark'],
-    language: ['メニューの表示言語', 'Menu language'],
+    language: ['英語の見出しとメニューに切り替える', 'Switch headlines and menus to Japanese'],
     updated: ['最終更新', 'Last updated'], unavailable: ['取得できず', 'Unavailable'],
     brief: ['重要ニュース', 'Top stories'], all: ['すべて', 'All'],
     original: ['原文を読む', 'Read original'], details: ['詳細分析を見る', 'Read analysis'],
@@ -47,14 +47,39 @@ const site = (() => {
     return `<span data-label="${key}">${label(key)}</span>`;
   }
 
+  function excerpt(text, limit = 92) {
+    const sentence = text?.split(/(?<=。)\s*/)[0] || '';
+    const characters = Array.from(sentence);
+    return characters.length > limit ? characters.slice(0, limit).join('') + '…' : sentence;
+  }
+
+  function renderHeadline(element) {
+    const lang = english ? 'en' : 'ja';
+    element.textContent = element.dataset[lang];
+    element.lang = element.dataset[lang + 'Lang'];
+  }
+
+  function headline(article) {
+    const japanese = article.title_ja || (article.original_title ? article.title : '');
+    const original = article.original_title || article.title || japanese;
+    const originalLang = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(original) ? 'ja' : 'en';
+    const legacyExcerpt = !japanese && originalLang === 'en' && excerpt(article.short_summary || article.summary);
+    const title = japanese || (legacyExcerpt ? `要点｜${legacyExcerpt}` : original);
+    const japaneseLang = japanese || legacyExcerpt ? 'ja' : originalLang;
+    return `<span data-headline data-ja="${esc(title)}" data-en="${esc(original)}"
+      data-ja-lang="${japaneseLang}" data-en-lang="${originalLang}" lang="${english ? originalLang : japaneseLang}">${esc(english ? original : title)}</span>`;
+  }
+
   function translate() {
     document.querySelectorAll('[data-label]').forEach(element => {
       element.textContent = label(element.dataset.label);
       element.lang = english ? 'en' : 'ja';
     });
+    document.querySelectorAll('[data-headline]').forEach(renderHeadline);
     const language = document.getElementById('lang-toggle');
-    language.textContent = english ? 'EN' : 'JA';
-    language.title = `${label('language')} (JA / EN)`;
+    language.querySelector('[lang="ja"]').classList.toggle('selected-language', !english);
+    language.querySelector('[lang="en"]').classList.toggle('selected-language', english);
+    language.title = label('language');
     language.setAttribute('aria-label', language.title);
     language.setAttribute('aria-pressed', String(english));
     const theme = document.getElementById('theme-toggle');
@@ -149,5 +174,5 @@ const site = (() => {
     return data;
   }
 
-  return { esc, mark, json, archiveIndex, hasIssue, issueUrl, articleLink, sourceUrl, loadIssue };
+  return { esc, mark, headline, excerpt, json, archiveIndex, hasIssue, issueUrl, articleLink, sourceUrl, loadIssue };
 })();

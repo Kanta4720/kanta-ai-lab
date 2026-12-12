@@ -259,11 +259,6 @@
       color: var(--text);
       margin-bottom: 4px;
     }
-    .card-original-title {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-style: italic;
-    }
 
     /* Lead */
     .card-lead {
@@ -422,7 +417,7 @@
       <p>AIRCRAFT LEASING INDUSTRY · AI-POWERED DAILY BRIEF</p>
     </div>
     <div class="header-right">
-      <button class="theme-toggle" id="lang-toggle" type="button" aria-label="メニューの表示言語">JA</button>
+      <button class="theme-toggle" id="lang-toggle" type="button" aria-label="英語の見出しとメニューに切り替える"><span lang="ja">日本語</span> / <span lang="en">EN</span></button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="テーマ切替">🌙</button>
     </div>
   </div>
@@ -518,8 +513,7 @@
               ${dateStr}
               ${f.reading_minutes ? `<span class="reading-time">📖 約${esc(String(f.reading_minutes))}分</span>` : ''}
             </div>
-            <h2 class="card-title">${esc(f.title)}</h2>
-            ${f.original_title ? `<div class="card-original-title">${esc(f.original_title)}</div>` : ''}
+            <h2 class="card-title">${site.headline(f)}</h2>
           </div>
         </div>
         ${f.lead ? `<p class="card-lead">${esc(f.lead)}</p>` : ''}

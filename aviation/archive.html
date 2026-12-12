@@ -257,7 +257,7 @@
       <p>AIRCRAFT LEASING INDUSTRY · AI-POWERED DAILY BRIEF</p>
     </div>
     <div class="header-right">
-      <button class="theme-toggle" id="lang-toggle" type="button" aria-label="メニューの表示言語">JA</button>
+      <button class="theme-toggle" id="lang-toggle" type="button" aria-label="英語の見出しとメニューに切り替える"><span lang="ja">日本語</span> / <span lang="en">EN</span></button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="テーマ切替">🌙</button>
     </div>
   </div>
@@ -339,7 +339,7 @@
     results.insertAdjacentHTML('beforeend', matches.slice(shown, shown + pageSize).map(({ article }) => {
       const latestDate = article.dates?.[0];
       const source = site.sourceUrl(article.url);
-      const title = escapeHtml(article.title_ja || article.title);
+      const title = site.headline(article);
       const dateLink = latestDate ? site.articleLink(latestDate, article.url) : '';
       return `<article class="search-result">
         <h3 class="search-result-title">${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener">${title}</a>` : title}</h3>
