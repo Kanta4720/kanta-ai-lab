@@ -148,17 +148,20 @@ def select_and_summarize(candidates):
 【出力要件】
 本文にある情報を根拠にし、情報が足りない場合は指定の文字数より正確さを優先。企業発表や予測は事実と区別する。
 数字・企業名・日付・固有名詞・技術用語を積極的に使い、表面的な言い換えは不可。
-読者が原文を読まなくても「この記事を読んだ」と感じられるレベルで書くこと。
+記事の取得状況や「原文からは分からない」といった執筆過程の説明は書かない。
+未公表の条件が読者の判断を左右する場合は、何を注視すべきかとその理由を具体的に述べる。根拠のある見通しがなければ outlook は空文字にする。
+同じ説明を見出し、リード、本文、要点で繰り返さない。独立した記事を構成できる材料がなければ publishable を false にする。
 
 出力形式:
 {{
+  "publishable": true,
   "title_en": "原題が日本語なら英訳、英語なら空文字",
   "title_ja": "読者が思わず読みたくなる日本語見出し（35文字以内、数字や驚きのある表現を使う）",
   "lead": "【2〜3文】記事の核心を伝える導入文。何が起きたか・なぜ重要かを端的に示し、読者を引き込むリード文（日本語）",
-  "body": "【8〜12文】詳細な本文。いつ・誰が・何を・なぜ・どのようにを網羅し、背景・経緯・具体的な数字・企業や国の動き・技術的詳細を盛り込んで雑誌の特集記事レベルで書く。段落は改行（\\n）で区切ること（日本語）",
-  "analysis": "【3〜5文】専門家による深掘り分析。この出来事が航空業界全体に与える影響・意義・表面に見えない論点・業界構造の変化への示唆を書く（日本語）",
+  "body": "読み手の理解に必要な具体的な事実・背景を段落ごとに整理した本文。文数を埋めるために一般論を追加しない。段落は改行（\\n）で区切ること（日本語）",
+  "analysis": "本文の事実から導ける具体的な業界への影響（日本語）。新しい論点がなければ空文字",
   "outlook": "【2〜3文】今後の見通し。今後起こりうる展開・注目すべきマイルストーン・読者が何に注目すべきかを具体的に書く（日本語）",
-  "key_points": ["要点1（日本語、1〜2文）", "要点2（日本語、1〜2文）", "要点3（日本語、1〜2文）", "要点4（日本語、1〜2文）"],
+  "key_points": ["要点が複数ある場合のみ、短い日本語で記載。本文が短い場合は配列を空にする"],
   "category": "Industry Analysis / Future of Aviation / Airline Strategy / Aircraft Technology / Airport & Infrastructure / People & Culture のいずれか1つ",
   "reading_minutes": 記事全体を読むのにかかる推定分数（整数）
 }}
@@ -183,9 +186,12 @@ def select_and_summarize(candidates):
                 ],
             )
             result = json.loads(resp.choices[0].message.content)
+            if result.get("publishable") is False or not result.get("body", "").strip():
+                continue
             features.append({
                 "title":           result.get("title_ja", art["title"]),
-                "title_en":        result.get("title_en", ""),
+                "publishable": true,
+  "title_en":        result.get("title_en", ""),
                 "source_type":     art.get("source_type", "media"),
                 "original_title":  art["title"],
                 "source":          art["source"],

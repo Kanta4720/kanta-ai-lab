@@ -3,23 +3,24 @@
     'Lease Market': 'lease', 'Fleet & Orders': 'fleet', 'Airline Finance': 'finance',
     Regulations: 'regulation', Geopolitics: 'geopolitics', Sustainability: 'sustainability',
   };
-  const { esc, mark, headline, excerpt } = site;
+  const { esc, mark, headline } = site;
   const app = document.getElementById('app');
-  const shortSummary = article => article.short_summary || excerpt(article.summary);
-  const shortImpact = article => article.short_lease_impact || excerpt(article.lease_impact, 64);
 
   function card(article, index) {
     const source = site.sourceUrl(article.url);
     const category = Object.hasOwn(categories, article.category) ? mark(categories[article.category]) : esc(article.category);
+    const digest = article.summary || article.short_summary;
+    const impact = article.short_lease_impact || article.lease_impact?.split(/(?<=。)\s*/)[0];
     const sections = [
-      ['要約全文', article.summary], ['背景', article.background],
-      ['業界への影響（AI分析）', article.why_it_matters], ['リースへの影響（AI分析）', article.lease_impact],
+      ['背景', article.background],
+      ['業界への影響（AI分析）', article.why_it_matters],
+      ['リースへの影響（AI分析）', article.lease_impact === impact ? '' : article.lease_impact],
     ];
     return `<article class="news-card" id="news-${index}" data-category="${esc(article.category)}">
       <p class="news-meta"><b>${category}</b>  ${site.sourceLabel(article)}${article.published_at ? ` · ${esc(article.published_at.slice(0, 10))}` : ''}</p>
       <h2 tabindex="-1">${headline(article)}</h2>
-      ${shortSummary(article) ? `<p class="digest">${esc(shortSummary(article))}</p>` : ''}
-      ${shortImpact(article) ? `<p class="impact"><strong>${mark('impact')}</strong> ${esc(shortImpact(article))}</p>` : ''}
+      ${digest ? `<p class="digest">${esc(digest)}</p>` : ''}
+      ${impact ? `<p class="impact"><strong>${mark('impact')}</strong> ${esc(impact)}</p>` : ''}
       ${source ? `<a class="original-link" href="${esc(source)}" target="_blank" rel="noopener">${mark('original')} ↗</a>` : ''}
       ${sections.some(([, text]) => text) ? `<details>
         <summary>${mark('details')}</summary>
