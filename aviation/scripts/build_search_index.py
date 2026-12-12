@@ -37,8 +37,9 @@ def main():
         if not latest_generated_at:
             latest_generated_at = data.get("generated_at_jst", "")
 
-        for category_articles in data.get("categories", {}).values():
-            for article in category_articles:
+        collections = [data.get("todays_brief", []), *data.get("categories", {}).values()]
+        for articles in collections:
+            for article in articles:
                 url = article.get("url", "").strip()
                 if not url:
                     continue

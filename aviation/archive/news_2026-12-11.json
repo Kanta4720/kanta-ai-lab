@@ -10,7 +10,9 @@
       "category": "Lease Market",
       "source": "Leeham News",
       "url": "https://leehamnews.com/2026/12/08/beyond-the-767-the-changing-widebody-freighter-conversion-market/",
-      "published_at": "2026-12-08 23:00"
+      "published_at": "2026-12-08 23:00",
+      "title_ja": "767の生産終了を控え、変わる広胴型貨物機の改修市場",
+      "short_lease_impact": "改修に適した767が減るにつれ、機体の調達価格と改修枠を確保できる時期が、リース会社の投資採算を左右する。"
     },
     {
       "title": "Why Alaska Airlines Picked A 25-Year-Old Boeing Design To Replace Hawaiian's 717 Fleet",
@@ -21,7 +23,9 @@
       "category": "Lease Market",
       "source": "Simple Flying",
       "url": "https://simpleflying.com/alaska-airlines-717-replacement-why/",
-      "published_at": "2026-12-11 19:15"
+      "published_at": "2026-12-11 19:15",
+      "title_ja": "アラスカ航空、ハワイアン航空の717後継に737-800を選んだ理由",
+      "short_lease_impact": "717の更新は中古737-800の需要を支える可能性があり、短距離で離着陸を繰り返す運航ではエンジンの整備状態が調達を左右する。"
     },
     {
       "title": "Will Airbus Stretch the A220? Part 4: Operational Costs",
@@ -32,7 +36,9 @@
       "category": "Fleet & Orders",
       "source": "Leeham News",
       "url": "https://leehamnews.com/2026/12/10/will-airbus-stretch-the-a220-part-4-operational-costs/",
-      "published_at": "2026-12-10 23:20"
+      "published_at": "2026-12-10 23:20",
+      "title_ja": "エアバスはA220を胴体延長するか 第4回・運航コスト",
+      "short_lease_impact": "胴体延長で座席あたりの運航費を抑えられれば、高需要路線向けのリース需要が生まれる可能性がある。"
     },
     {
       "title": "Boeing’s 1st Everett-Built 737 MAX Takes Flight As Nearly 500 Workers Receive Layoff Notices",
@@ -43,18 +49,9 @@
       "category": "Fleet & Orders",
       "source": "Simple Flying",
       "url": "https://simpleflying.com/boeing-1st-everett-built-737-max-flight-nearly-500-workers-layoff-notices/",
-      "published_at": "2026-12-11 18:32"
-    },
-    {
-      "title": "Boeing’s Layoff Notices Concentrated in Washington So Far",
-      "summary": "ボーイング民間航空機部門（BCA）は12月9日、ワシントン州を中心に組合員約500人へ60日前のWARN通知を出し、内訳は航空宇宙専門職従業員組合（SPEEA）332人、国際機械工・航空宇宙労組（IAM）第751支部152人で、オレゴン州にも少数の対象者がいる。通知は解雇確定を意味しないが、SPEEAは対象者の大半が生産技術または開発技術支援職と説明し、同組合員の多くは12月18日までに職場を離れ、給与支給は2027年2月12日まで続く見込みである。BCAは2025年末時点で約5万人を雇用しており、報じられた5％の人員削減が実施されれば約2,500人規模となるため、非組合員を含む追加削減の詳細は未確定ながら、今回の約500人だけで計画が完了する可能性は低い。背景には737 MAXの生産増加計画の減速があり、翼の生産上の問題を受けて11月の納入は31機と2026年で最低となった一方、ボーイングは今回の人員削減が将来の増産や顧客への納入約束を妨げないとしている。",
-      "background": "ボーイングは財務再建とキャッシュ創出のため737 MAXの生産・納入率引き上げを重視してきたが、翼の供給制約が増産ペースを鈍らせ、経営陣は商用部門の人員を「過剰」と位置づけて削減と自然減を組み合わせる方針を示した。ワシントン州ではSPEEA、IAMの双方が雇用を巡り警戒を強めており、SPEEAとは最近4年契約を結んだばかりであることから、今回の削減は労使関係の改善努力と生産性向上の両立が問われる局面でもある。",
-      "why_it_matters": "人員削減が生産技術・開発支援職に集中している点は、組立ラインの直接要員を減らさずに効率化できる可能性を示す一方、増産局面で工程設計、品質是正、サプライヤー調整を担う技術人材まで縮小すれば、再作業や認証・品質対応が増え、結果として生産率引き上げを遅らせるリスクがある。ボーイングの「増産と顧客約束に必要な人員は維持する」との説明は、解雇規模よりも、残る技術・支援人材の配置と翼供給制約の解消が実際の生産能力を左右することを意味する。今後は非組合員の削減規模に加え、サウスカロライナ州チャールストン工場が787の月産8機超を目指す増産局面で人員削減の対象になるかが焦点となり、11月の787-9生産が6機にとどまった実績との対比も注視される。競合機メーカーや部品サプライヤーにとっては、ボーイングの増産遅延が受注機会を生む可能性がある一方、航空会社の機材計画や納入時期の不確実性を高め、業界全体の供給正常化を遅らせる要因となり得る。",
-      "lease_impact": "737 MAXの生産・納入が計画を下回る状態が続けば、航空会社が代替機材を必要とする期間が延び、737-800など現行世代機や利用可能な新造機への需要を支えて、短中期のナローボディー機リース料率・機材価値に上向き圧力を与える可能性がある。ただし、今回の人員削減はそれ自体が生産削減を意味せず、ボーイングは増産に必要な要員を維持すると説明しているため、リース会社は通知人数ではなく、737の月次生産率・納入実績、翼供給の回復、顧客への納入遅延を確認すべきである。787については11月の生産が6機で、月産8機超への拡大には追加の供給能力が必要となるため、サウスカロライナ工場の人員動向が長距離機の納入時期やリース機供給見通しを左右するが、記事だけからリース料率や機材価値への直接的な定量影響は算定できない。",
-      "category": "Fleet & Orders",
-      "source": "Leeham News",
-      "url": "https://leehamnews.com/2026/12/09/boeings-layoff-notices-concentrated-in-washington-so-far/",
-      "published_at": "2026-12-10 11:30"
+      "published_at": "2026-12-11 18:32",
+      "title_ja": "エバレット製初の737 MAXが初飛行、ボーイングは約500人に人員削減を通知",
+      "short_lease_impact": "737 MAX 10の量産と納入が進めば、航空会社が単通路機を調達しやすくなり、既存機のリース料の上昇圧力が和らぐ可能性がある。"
     }
   ],
   "categories": {
@@ -68,7 +65,9 @@
         "category": "Lease Market",
         "source": "Simple Flying",
         "url": "https://simpleflying.com/air-france-launches-flights-to-uks-19th-busiest-airport/",
-        "published_at": "2026-12-11 20:00"
+        "published_at": "2026-12-11 20:00",
+        "title_ja": "エールフランス、パリ〜カーディフ線を週2便で開設へ",
+        "short_lease_impact": "パリ〜カーディフ線はA220-300の配備先を広げるが、週2便の運航による機材需給への影響は小さいとみられる。"
       },
       {
         "title": "Why Alaska Airlines Picked A 25-Year-Old Boeing Design To Replace Hawaiian's 717 Fleet",
@@ -79,7 +78,9 @@
         "category": "Lease Market",
         "source": "Simple Flying",
         "url": "https://simpleflying.com/alaska-airlines-717-replacement-why/",
-        "published_at": "2026-12-11 19:15"
+        "published_at": "2026-12-11 19:15",
+        "title_ja": "アラスカ航空、ハワイアン航空の717後継に737-800を選んだ理由",
+        "short_lease_impact": "717の更新は中古737-800の需要を支える可能性があり、短距離で離着陸を繰り返す運航ではエンジンの整備状態が調達を左右する。"
       },
       {
         "title": "Beyond the 767: The Changing Widebody Freighter Conversion Market",
@@ -90,7 +91,9 @@
         "category": "Lease Market",
         "source": "Leeham News",
         "url": "https://leehamnews.com/2026/12/08/beyond-the-767-the-changing-widebody-freighter-conversion-market/",
-        "published_at": "2026-12-08 23:00"
+        "published_at": "2026-12-08 23:00",
+        "title_ja": "767の生産終了を控え、変わる広胴型貨物機の改修市場",
+        "short_lease_impact": "改修に適した767が減るにつれ、機体の調達価格と改修枠を確保できる時期が、リース会社の投資採算を左右する。"
       }
     ],
     "Fleet & Orders": [
@@ -103,7 +106,9 @@
         "category": "Fleet & Orders",
         "source": "Simple Flying",
         "url": "https://simpleflying.com/boeing-1st-everett-built-737-max-flight-nearly-500-workers-layoff-notices/",
-        "published_at": "2026-12-11 18:32"
+        "published_at": "2026-12-11 18:32",
+        "title_ja": "エバレット製初の737 MAXが初飛行、ボーイングは約500人に人員削減を通知",
+        "short_lease_impact": "737 MAX 10の量産と納入が進めば、航空会社が単通路機を調達しやすくなり、既存機のリース料の上昇圧力が和らぐ可能性がある。"
       },
       {
         "title": "Will Airbus Stretch the A220? Part 4: Operational Costs",
@@ -114,7 +119,9 @@
         "category": "Fleet & Orders",
         "source": "Leeham News",
         "url": "https://leehamnews.com/2026/12/10/will-airbus-stretch-the-a220-part-4-operational-costs/",
-        "published_at": "2026-12-10 23:20"
+        "published_at": "2026-12-10 23:20",
+        "title_ja": "エアバスはA220を胴体延長するか 第4回・運航コスト",
+        "short_lease_impact": "胴体延長で座席あたりの運航費を抑えられれば、高需要路線向けのリース需要が生まれる可能性がある。"
       },
       {
         "title": "Boeing’s first North Line-built 737 MAX completes maiden flight from Everett",
@@ -125,7 +132,9 @@
         "category": "Fleet & Orders",
         "source": "AeroTime",
         "url": "https://www.aerotime.aero/articles/boeing-first-north-line-built-737-max-completes-maiden-flight-everett",
-        "published_at": "2026-12-11 18:35"
+        "published_at": "2026-12-11 18:35",
+        "title_ja": "ボーイング、エバレットの新ライン製737 MAXが初飛行",
+        "short_lease_impact": "エバレットでの増産が実際の納入増につながれば、中古737や既存リースの延長に頼る航空会社の負担が軽くなる可能性がある。"
       },
       {
         "title": "Boeing’s Layoff Notices Concentrated in Washington So Far",
@@ -136,7 +145,9 @@
         "category": "Fleet & Orders",
         "source": "Leeham News",
         "url": "https://leehamnews.com/2026/12/09/boeings-layoff-notices-concentrated-in-washington-so-far/",
-        "published_at": "2026-12-10 11:30"
+        "published_at": "2026-12-10 11:30",
+        "title_ja": "ボーイングの人員削減通知、ワシントン州に集中",
+        "short_lease_impact": "737の納入遅延が長引けば、代替機として使える737-800などのリース需要が続く可能性がある。"
       }
     ],
     "Airline Finance": [],
@@ -151,7 +162,9 @@
         "category": "Geopolitics",
         "source": "AeroTime",
         "url": "https://www.aerotime.aero/articles/usaf-f16-friendly-fire-loss-no-shots-fired",
-        "published_at": "2026-12-11 19:14"
+        "published_at": "2026-12-11 19:14",
+        "title_ja": "米空軍のF-16が味方機の誤認で失われたと報道、発砲はなし",
+        "short_lease_impact": "ホルムズ海峡周辺で緊張が長引けば、迂回や保険の負担が増え、地域を運航する航空会社の収益を圧迫する可能性がある。"
       },
       {
         "title": "Ukraine reports sixfold rise in interceptions of Russia’s Kh-101 missiles",
@@ -162,7 +175,9 @@
         "category": "Geopolitics",
         "source": "AeroTime",
         "url": "https://www.aerotime.aero/articles/ukraine-russia-kh101-cruise-missile-interceptions-november",
-        "published_at": "2026-12-11 18:50"
+        "published_at": "2026-12-11 18:50",
+        "title_ja": "ロシアのKh-101迎撃数が6倍に、ウクライナが発表",
+        "short_lease_impact": "東欧で緊張が続けば、同地域を運航する航空会社の保険費用や、リース契約で認められる運航地域に影響する可能性がある。"
       }
     ],
     "Sustainability": []
