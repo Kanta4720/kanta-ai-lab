@@ -8,6 +8,7 @@
 - 米国債利回り: yfinance (^TNX, ^IRX)
 - 為替 (EUR/USD, USD/JPY, USD/HKD): yfinance
 - Brent / WTI 原油先物: yfinance
+- ジェット燃料（米国ガルフコースト現物）: EIA / FRED
 """
 
 import json
@@ -44,6 +45,45 @@ COMMODITY_TICKERS = [
     {"symbol": "BZ=F", "name": "Brent原油", "unit": "USD/bbl"},
     {"symbol": "CL=F", "name": "WTI原油",   "unit": "USD/bbl"},
 ]
+
+
+JET_FUEL = {
+    "name": "ジェット燃料",
+    "symbol": "DJFUELUSGULF",
+    "unit": "USD/gal",
+    "source": "EIA / FRED",
+    "source_url": "https://fred.stlouisfed.org/series/DJFUELUSGULF",
+    "region": "米国ガルフコースト",
+}
+
+
+def fetch_jet_fuel(info):
+    today = datetime.now(JST).date()
+    response = requests.get(
+        "https://fred.stlouisfed.org/graph/fredgraph.csv",
+        params={"id": info["symbol"], "cosd": str(today - timedelta(days=45))},
+        timeout=15,
+    )
+    response.raise_for_status()
+    observations = {}
+    for row in csv.DictReader(response.text.splitlines()):
+        raw = row.get(info["symbol"])
+        if not raw or raw == ".":
+            continue
+        day = datetime.strptime(row["observation_date"], "%Y-%m-%d").date()
+        value = float(raw)
+        if day <= today and math.isfinite(value) and value > 0:
+            observations[day] = value
+    dates = sorted(observations)
+    latest = dates[-1]
+    price = observations[latest]
+    previous = observations[dates[-2]] if len(dates) > 1 else None
+    return {
+        **info,
+        "price": price,
+        "date": str(latest),
+        "change_pct": round((price - previous) / previous * 100, 2) if previous else None,
+    }
 
 
 def fetch_stock(info):
@@ -196,6 +236,7 @@ def main():
         "lessor_stocks": collect(LESSOR_STOCKS, fetch_stock, "price"),
         "airline_stocks": collect(AIRLINE_STOCKS, fetch_stock, "price"),
         "mfr_stocks": collect(MFR_STOCKS, fetch_stock, "price"),
+        "jet_fuel": collect([JET_FUEL], fetch_jet_fuel, "price"),
         "commodities": collect(COMMODITY_TICKERS, fetch_commodity, "price"),
         "fx_rates": collect(FX_TICKERS, fetch_fx, "price"),
         "rates": collect(rates, lambda rate: rate["fetch"](), "value"),

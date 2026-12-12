@@ -263,3 +263,5 @@ details[open] > summary::after { content: '−'; }
 }
 .category-buttons button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 #category-status:not(:empty) { margin-top: 1rem; color: var(--muted); }
+
+.metric-source { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
