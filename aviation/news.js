@@ -26,6 +26,7 @@
         <summary>${mark('details')}</summary>
         ${sections.filter(([, text]) => text).map(([label, text]) => `<h3>${label}</h3><p>${esc(text)}</p>`).join('')}
       </details>` : ''}
+      <div class="related-slot" data-article="${index}"></div>
     </article>`;
   }
 
@@ -34,7 +35,7 @@
     const articles = [];
     const positions = new Map();
     for (const article of [...brief, ...Object.values(data.categories || {}).flat()]) {
-      const key = article.url || article.title;
+      const key = site.articleKey(article.url || article.title);
       if (!positions.has(key)) {
         positions.set(key, articles.length);
         articles.push(article);
@@ -58,7 +59,7 @@
         </div>
         ${brief.length ? `<details class="news-brief" ${matchMedia('(min-width: 960px)').matches ? 'open' : ''}><summary>${mark('brief')} (${brief.length})</summary>
           <ol>${brief.map(article => {
-            const index = positions.get(article.url || article.title);
+            const index = positions.get(site.articleKey(article.url || article.title));
             return `<li><a class="brief-link" href="#news-${index}" data-article="${index}">${headline(article)}</a>
               <p>${esc(article.source)}</p></li>`;
           }).join('')}</ol></details>` : ''}
@@ -91,11 +92,12 @@
       });
     }
     function openFromHash() {
-      const key = new URLSearchParams(location.hash.slice(1)).get('article');
+      const key = site.articleKey(new URLSearchParams(location.hash.slice(1)).get('article'));
       if (positions.has(key)) openArticle(positions.get(key));
     }
     window.addEventListener('hashchange', openFromHash);
     openFromHash();
+    related.mount(app, articles);
   }
 
   site.loadIssue('news', './news.json').then(render).catch(error => {

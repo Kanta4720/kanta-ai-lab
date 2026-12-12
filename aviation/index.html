@@ -16,6 +16,7 @@
 </head>
 <body class="news-page">
 
+<a class="skip-link" href="#main-content" data-label="skip">本文へ移動</a>
 <div class="sticky-top">
 <header>
   <div class="header-inner">
@@ -49,7 +50,7 @@
 </div>
 <p id="issue-notice" role="status"></p>
 
-<main>
+<main id="main-content" tabindex="-1">
   <div id="app">
     <p role="status">ニュースを読み込み中...</p>
   </div>
@@ -61,6 +62,7 @@
 </footer>
 
 <script src="./site.js"></script>
+<script src="./related.js"></script>
 <script src="./news.js"></script>
 </body>
 </html>

@@ -19,6 +19,24 @@ def canonical_url(url):
     return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path, urlencode(query), ""))
 
 
+def write_related_index(aviation_dir, articles):
+    """Share article headlines and just enough context to rank related coverage."""
+    path = os.path.join(aviation_dir, "related-index.json")
+    keys = ("title", "title_ja", "title_en", "source", "url", "dates")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("[\n")
+        for index, article in enumerate(articles):
+            entry = {key: article[key] for key in keys if article.get(key)}
+            summary = article.get("short_summary") or article.get("summary") or ""
+            if summary:
+                first_sentence, end, _ = summary.partition("。")
+                entry["summary"] = summary[:max(140, min(220, len(first_sentence + end)))]
+            if index:
+                handle.write(",\n")
+            handle.write(json.dumps(entry, ensure_ascii=False, separators=(",", ":")))
+        handle.write("\n]\n")
+
+
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     aviation_dir = os.path.dirname(script_dir)
@@ -63,6 +81,7 @@ def main():
     output_path = os.path.join(aviation_dir, "search-index.json")
     with open(output_path, "w", encoding="utf-8") as handle:
         json.dump(output, handle, ensure_ascii=False, indent=2)
+    write_related_index(aviation_dir, articles)
     print(f"Search index built: {len(articles)} unique articles")
 
 

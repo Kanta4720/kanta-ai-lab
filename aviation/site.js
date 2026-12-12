@@ -1,5 +1,6 @@
 const site = (() => {
   const labels = {
+    skip: ['本文へ移動', 'Skip to content'],
     indexTitle: ['航空機リースニュース', 'Aircraft leasing news'],
     featuresTitle: ['航空業界の特集記事', 'Aviation in depth'],
     marketTitle: ['マーケット概況', 'Market overview'],
@@ -15,6 +16,7 @@ const site = (() => {
     newer: ['次の号 →', 'Newer →'], light: ['ライト', 'Light'], dark: ['ダーク', 'Dark'],
     language: ['英語の見出しとメニューに切り替える', 'Switch headlines and menus to Japanese'],
     updated: ['最終更新', 'Last updated'], unavailable: ['取得できず', 'Unavailable'],
+    related: ['関連記事', 'Related coverage'],
     brief: ['重要ニュース', 'Top stories'], all: ['すべて', 'All'],
     original: ['原文を読む', 'Read original'], details: ['詳細分析を見る', 'Read analysis'],
     facts: ['何が起きたか', 'What happened'], impact: ['リースへの影響（AI分析）', 'Leasing impact (AI analysis)'],
@@ -74,11 +76,13 @@ const site = (() => {
     return prefix + esc(article.source);
   }
 
-  function headline(article) {
+  function headline(article, { completeExcerpt = false } = {}) {
     const japanese = article.title_ja || (article.original_title ? article.title : '');
     const original = article.title_en || article.original_title || article.title || japanese;
     const originalLang = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(original) ? 'ja' : 'en';
-    const legacyExcerpt = !japanese && originalLang === 'en' && excerpt(article.short_summary || article.summary);
+    const summary = article.short_summary || article.summary || '';
+    const legacyExcerpt = !japanese && originalLang === 'en' &&
+      (completeExcerpt ? summary.match(/^[^。]*。/)?.[0] : excerpt(summary));
     const title = japanese || (legacyExcerpt ? `要点｜${legacyExcerpt}` : original);
     const japaneseLang = japanese || legacyExcerpt ? 'ja' : originalLang;
     return `<span data-headline data-ja="${esc(title)}" data-en="${esc(original)}"
@@ -135,6 +139,18 @@ const site = (() => {
     return `./${routes[kind]}${day ? `?date=${encodeURIComponent(day)}` : ''}`;
   }
 
+  function articleKey(value) {
+    const source = sourceUrl(value);
+    if (!source) return value;
+    const url = new URL(source);
+    for (const key of [...url.searchParams.keys()]) {
+      if (/^(utm_source|utm_medium|utm_campaign|utm_term|utm_content|ref)$/i.test(key)) {
+        url.searchParams.delete(key);
+      }
+    }
+    return url.host + url.pathname.replace(/\/+$/, '') + url.search;
+  }
+
   function articleLink(day, url) {
     return `${issueUrl('news', day)}#${new URLSearchParams({ article: url })}`;
   }
@@ -189,5 +205,5 @@ const site = (() => {
     return data;
   }
 
-  return { esc, mark, sourceLabel, headline, excerpt, json, archiveIndex, hasIssue, issueUrl, articleLink, sourceUrl, loadIssue };
+  return { esc, mark, sourceLabel, headline, excerpt, json, archiveIndex, hasIssue, issueUrl, articleKey, articleLink, sourceUrl, loadIssue };
 })();
