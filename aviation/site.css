@@ -70,15 +70,6 @@ footer { padding: 2rem 5%; border-top: 1px solid var(--line); text-align: center
 .header-inner, .header-right, .nav-inner, .edition, .date-nav { display: flex; align-items: center; }
 .header-inner { min-height: 84px; justify-content: space-between; }
 .logo-area h1 { color: inherit; font-size: 1.7rem; font-weight: 400; letter-spacing: -.035em; line-height: 1; }
-.logo-area i { color: #ddc194; }
-.logo-area span {
-  display: block;
-  margin-top: .4rem;
-  text-align: center;
-  font: 500 .61rem/1.1 Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .39em;
-}
 .header-right { gap: 1rem; }
 .theme-toggle { min-height: 44px; min-width: 44px; }
 #lang-toggle { color: #b1bac1; font-size: .84rem; white-space: nowrap; }
@@ -200,7 +191,6 @@ details[open] > summary::after { content: '−'; }
 @media (max-width: 959px) {
   .header-inner { min-height: 60px; }
   .logo-area h1 { font-size: 1.3rem; }
-  .logo-area span { font-size: .48rem; }
   nav { position: static; transform: none; }
   .nav-inner { gap: 0; border-top: 1px solid #ffffff15; }
   nav a { flex: 1; min-height: 44px; font-size: .8rem; }
