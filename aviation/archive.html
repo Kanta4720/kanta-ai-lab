@@ -321,7 +321,7 @@
 
   function resultFields(article) {
     return [
-      article.title_ja, article.title, article.summary, article.background, article.why_it_matters,
+      article.title_ja, article.title_en, article.title, article.summary, article.background, article.why_it_matters,
       article.lease_impact, article.category, article.source, article.published_at
     ].map(normalizeSearchText).join(' ');
   }
@@ -343,7 +343,7 @@
       const dateLink = latestDate ? site.articleLink(latestDate, article.url) : '';
       return `<article class="search-result">
         <h3 class="search-result-title">${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener">${title}</a>` : title}</h3>
-        <div class="search-result-meta">${escapeHtml([latestDate, article.category, article.source].filter(Boolean).join(' · '))}
+        <div class="search-result-meta">${escapeHtml([latestDate, article.category].filter(Boolean).join(' · '))} · ${site.sourceLabel(article)}
           ${dateLink ? ` · <a href="${escapeHtml(dateLink)}">${site.mark('posted')}</a>` : ''}
         </div>
         <p class="search-result-summary">${escapeHtml(article.short_summary || article.summary)}</p>

@@ -1,5 +1,7 @@
 const site = (() => {
   const labels = {
+    company: ['企業発表', 'Company release'], regulator: ['規制当局', 'Regulator'],
+    trade: ['専門メディア', 'Trade press'], media: ['報道', 'Media'],
     news: ['ニュース', 'News'], features: ['特集', 'Features'],
     market: ['市場', 'Market'], archive: ['過去号', 'Archive'],
     latest: ['最新号', 'Latest issue'], older: ['← 前の号', '← Older'],
@@ -59,9 +61,15 @@ const site = (() => {
     element.lang = element.dataset[lang + 'Lang'];
   }
 
+  function sourceLabel(article) {
+    const kind = article.source_type;
+    const prefix = ['company', 'regulator', 'trade', 'media'].includes(kind) ? mark(kind) + ' · ' : '';
+    return prefix + esc(article.source);
+  }
+
   function headline(article) {
     const japanese = article.title_ja || (article.original_title ? article.title : '');
-    const original = article.original_title || article.title || japanese;
+    const original = article.title_en || article.original_title || article.title || japanese;
     const originalLang = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(original) ? 'ja' : 'en';
     const legacyExcerpt = !japanese && originalLang === 'en' && excerpt(article.short_summary || article.summary);
     const title = japanese || (legacyExcerpt ? `要点｜${legacyExcerpt}` : original);
@@ -174,5 +182,5 @@ const site = (() => {
     return data;
   }
 
-  return { esc, mark, headline, excerpt, json, archiveIndex, hasIssue, issueUrl, articleLink, sourceUrl, loadIssue };
+  return { esc, mark, sourceLabel, headline, excerpt, json, archiveIndex, hasIssue, issueUrl, articleLink, sourceUrl, loadIssue };
 })();

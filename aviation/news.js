@@ -16,7 +16,7 @@
       ['業界への影響（AI分析）', article.why_it_matters], ['リースへの影響（AI分析）', article.lease_impact],
     ];
     return `<article class="news-card" id="news-${index}" data-category="${esc(article.category)}">
-      <p class="news-meta">${category} · ${esc(article.source)}${article.published_at ? ` · ${esc(article.published_at.slice(0, 10))}` : ''}</p>
+      <p class="news-meta">${category} · ${site.sourceLabel(article)}${article.published_at ? ` · ${esc(article.published_at.slice(0, 10))}` : ''}</p>
       <h2 tabindex="-1">${headline(article)}</h2>
       ${shortSummary(article) ? `<p><strong>${mark('facts')}</strong> ${esc(shortSummary(article))}</p>` : ''}
       ${shortImpact(article) ? `<p><strong>${mark('impact')}</strong> ${esc(shortImpact(article))}</p>` : ''}

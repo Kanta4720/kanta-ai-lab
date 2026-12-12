@@ -4,15 +4,11 @@
 import os
 import sys
 import json
-import re
-import difflib
-import calendar
 import requests
-import feedparser
-import trafilatura
 from openai import OpenAI
 
 from ai_errors import CreditsExhausted, check_rate_limit
+from sources import editorial_selection, fetch_from_rss, fetch_full_content, select_candidates
 from datetime import datetime, timezone, timedelta
 from threading import Event
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -40,41 +36,6 @@ NEWSAPI_QUERIES = [
     {"q": "sustainable aviation fuel SAF OR aviation carbon emissions OR airline net-zero",           "category": "Sustainability"},
 ]
 
-# RSS フィード（NewsAPI 取得失敗時のフォールバック）
-RSS_FEEDS = [
-    {"source": "Simple Flying",    "category": "Fleet & Orders",  "url": "https://simpleflying.com/feed/"},
-    {"source": "AeroTime",         "category": "Airline Finance", "url": "https://aerotime.aero/feed"},
-    {"source": "Airways Magazine", "category": "Sustainability",  "url": "https://airwaysmag.com/feed/"},
-    {"source": "Leeham News",      "category": "Fleet & Orders",  "url": "https://leehamnews.com/feed/"},
-    {"source": "Reuters",          "category": "Airline Finance", "url": "https://feeds.reuters.com/reuters/businessNews"},
-]
-
-ARTICLES_PER_FEED = 3
-DEDUP_THRESHOLD = 0.65
-
-# --- 関数定義 --- #
-
-def normalize_title(title):
-    return re.sub(r'[^\w\s]', '', title.lower())
-
-def deduplicate(articles):
-    seen_urls   = set()
-    seen_titles = []
-    unique      = []
-    for art in articles:
-        if art["url"] in seen_urls:
-            print(f"[DEDUP] URL重複スキップ: {art['title'][:60]}")
-            continue
-        seen_urls.add(art["url"])
-        norm = normalize_title(art["title"])
-        if any(difflib.SequenceMatcher(None, norm, t).ratio() >= DEDUP_THRESHOLD for t in seen_titles):
-            print(f"[DEDUP] 類似タイトルスキップ: {art['title'][:60]}")
-            continue
-        seen_titles.append(norm)
-        unique.append(art)
-    print(f"[DEDUP] {len(articles)}件 → {len(unique)}件（{len(articles)-len(unique)}件除去）")
-    return unique
-
 def fetch_from_newsapi():
     """NewsAPI から航空業界ニュースを収集する"""
     if not NEWS_API_KEY:
@@ -94,8 +55,8 @@ def fetch_from_newsapi():
                     "sortBy":   "publishedAt",
                     "from":     from_date,
                     "pageSize": 5,
-                    "apiKey":   NEWS_API_KEY,
                 },
+                headers={"X-Api-Key": NEWS_API_KEY},
                 timeout=15,
             )
             data = resp.json()
@@ -141,51 +102,6 @@ def fetch_from_newsapi():
     print(f"[NewsAPI] 合計 {len(articles)} 件収集")
     return articles
 
-def fetch_from_rss():
-    """RSS フィードから記事を収集する（フォールバック用）"""
-    articles = []
-    for feed in RSS_FEEDS:
-        try:
-            d = feedparser.parse(feed["url"])
-            for entry in d.entries[:ARTICLES_PER_FEED]:
-                pub_date = None
-                for attr in ("published_parsed", "updated_parsed"):
-                    parsed = getattr(entry, attr, None)
-                    if parsed:
-                        try:
-                            ts     = calendar.timegm(parsed)
-                            pub_dt = datetime.fromtimestamp(ts, tz=timezone.utc).astimezone(JST)
-                            pub_date = pub_dt.strftime("%Y-%m-%d %H:%M")
-                        except Exception:
-                            pass
-                        break
-
-                content = getattr(entry, "summary", "") or getattr(entry, "description", "") or ""
-                articles.append({
-                    "title":            entry.title,
-                    "url":              entry.link,
-                    "source":           feed["source"],
-                    "default_category": feed["category"],
-                    "content":          content,
-                    "published_at":     pub_date,
-                })
-        except Exception as e:
-            print(f"[RSS] フィード取得失敗 {feed['url']}: {e}")
-    print(f"[RSS] 合計 {len(articles)} 件収集")
-    return articles
-
-def fetch_full_content(url):
-    """trafilatura で記事本文を取得する"""
-    try:
-        downloaded = trafilatura.fetch_url(url)
-        if downloaded:
-            text = trafilatura.extract(downloaded, include_comments=False, include_tables=False, deduplicate=True)
-            if text:
-                return text
-    except Exception:
-        pass
-    return None
-
 def analyze_with_ai(content, title):
     """AI で記事を分析・要約する"""
     if not content:
@@ -198,10 +114,12 @@ def analyze_with_ai(content, title):
 {content[:5000]}
 
 【出力要件】
-各フィールドは必ず指定された文字数・深度を満たすこと。表面的な言い換えは不可。数字・企業名・日付・固有名詞を積極的に使うこと。
+本文に根拠のある事実だけを要約し、企業が発表した計画と確定した契約・納入を区別する。
+本文が短い場合は字数より正確さを優先し、確認できない数字・経緯を補わない。見通しは推測と明示する。
 
 出力形式:
 {{
+  "title_en": "原題が日本語なら英訳、英語なら空文字",
   "title_ja": "原文に沿った日本語見出し（45字以内）",
   "short_summary": "何が起きたかを具体的に伝える日本語1文",
   "short_lease_impact": "リースへの影響を日本語1文で。推測は可能性として示す",
@@ -242,9 +160,9 @@ def analyze_with_ai(content, title):
         return None
 
 def process_article(raw):
+    """1記事を処理してAI分析済みの記事dictを返す"""
     if credits_exhausted.is_set():
         return None
-    """1記事を処理してAI分析済みの記事dictを返す"""
     print(f"Processing: {raw['title'][:70]}")
     try:
         content = raw["content"]
@@ -254,18 +172,22 @@ def process_article(raw):
         if full and len(full) > len(content):
             content = full
 
-        if not content:
+        if len(content.strip()) < 150:
             print(f"  → コンテンツ取得失敗、スキップ")
             return None
 
         if credits_exhausted.is_set():
             return None
         analysis = analyze_with_ai(content, raw["title"])
-        if not analysis:
+        if not analysis or not analysis.get("summary"):
             return None
 
+        if analysis.get("category") not in CATEGORIES:
+            analysis["category"] = raw["default_category"]
         return {
             "title":          raw["title"],
+            "title_en":       analysis.get("title_en", ""),
+            "source_type":    raw.get("source_type", "media"),
             "title_ja":       analysis.get("title_ja", ""),
             "short_summary":  analysis.get("short_summary", ""),
             "short_lease_impact": analysis.get("short_lease_impact", ""),
@@ -289,9 +211,10 @@ def select_top5(articles):
     if not articles:
         return []
 
-    listing = [f"{i}: [{a['category']}] {a['title']} — {a.get('summary', '')[:80]}" for i, a in enumerate(articles)]
+    listing = [f"{i}: [{a['source']} / {a['category']}] {a['title']} — {a.get('summary', '')[:80]}" for i, a in enumerate(articles)]
     prompt  = f"""以下の航空業界ニュースから、航空機リース業界のプロにとって最重要な5件を選び、インデックス番号をJSON配列で返してください。
-リース市場・機材動向・航空会社財務・規制リスクを重視してください。
+リース取引・機材動向・航空会社財務・規制リスクを重視し、同じ出来事は言語や媒体が違っても1件とする。
+同じ出来事であれば当事者や規制当局の原文を優先する。重複を避けるため5件未満でもよい。
 
 ニュース一覧:
 {json.dumps(listing, ensure_ascii=False, indent=2)}
@@ -309,23 +232,16 @@ def select_top5(articles):
         )
         result  = json.loads(resp.choices[0].message.content)
         indices = result.get("top5_indices", [])
-        return [articles[i] for i in indices if i < len(articles)]
+        return editorial_selection(articles, indices) or articles[:1]
     except Exception as e:
         check_rate_limit(e)
         print(f"[TOP5選定エラー] {e}")
-        return articles[:5]
+        return editorial_selection(articles, range(len(articles)))
 
 # --- メイン処理 --- #
 
 def main():
-    # Step 1: ニュース収集（NewsAPI → RSS フォールバック）
-    raw_articles = fetch_from_newsapi()
-    if len(raw_articles) < 5:
-        print(f"[INFO] NewsAPI 収集数が少ないため RSS を補完します")
-        raw_articles.extend(fetch_from_rss())
-
-    # Step 2: 重複除去
-    unique = deduplicate(raw_articles)
+    unique = select_candidates(fetch_from_rss() + fetch_from_newsapi())
 
     # Step 3: AI 並列処理
     processed = []
@@ -349,6 +265,7 @@ def main():
 
     print(f"[INFO] 合計 {len(processed)} 件の記事を処理しました。")
 
+    processed.sort(key=lambda article: article["published_at"], reverse=True)
     # Step 4: カテゴリ分類
     categories = {cat: [] for cat in CATEGORIES}
     for art in processed:

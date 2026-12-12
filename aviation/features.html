@@ -509,7 +509,7 @@
           <div class="card-header-body">
             <div class="card-meta">
               <span class="tag ${tc}">${esc(f.category)}</span>
-              <span class="source-label">${esc(f.source || '')}</span>
+              <span class="source-label">${site.sourceLabel(f)}</span>
               ${dateStr}
               ${f.reading_minutes ? `<span class="reading-time">📖 約${esc(String(f.reading_minutes))}分</span>` : ''}
             </div>
