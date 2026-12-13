@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-12 20:46",
+  "updated_at_jst": "2026-12-13 18:31",
   "lessor_stocks": [
     {
       "symbol": "AER",
@@ -120,8 +120,8 @@
     {
       "name": "Brent原油",
       "unit": "USD/bbl",
-      "price": 84.77,
-      "change_pct": -6.0,
+      "price": 83.04,
+      "change_pct": -7.92,
       "date": "2026-12-11"
     },
     {
@@ -152,7 +152,7 @@
       "name": "米ドル/香港ドル",
       "price": 7.83,
       "change_pct": -0.038,
-      "date": "2026-12-12"
+      "date": "2026-12-13"
     }
   ],
   "rates": [
