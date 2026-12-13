@@ -38,10 +38,14 @@ BUSINESS = re.compile(
     r"certification|engines?|maintenance|MRO|bankruptcy|insolvency|restructuring|earnings|"
     r"financing|debt|profits?|losses|grounding|grounded|sanctions|airspace|emissions|SAF|"
     r"directives?|safety bulletin|regulations?|rulemaking|operating results|revenues?|liquidity|"
-    r"acquisition|merger|retire\w*|aircraft sales?|supply chain|tariffs?)\b|"
-    r"導入|退役|発注|受注|契約|納入|引き渡し|引渡し|決算|増資|経営破綻|整備|耐空性|貨物機|資金調達|運航停止", re.I)
+    r"acquisition|merger|retire\w*|aircraft sales?|supply chain|tariffs?|expan\w*|network|routes?|"
+    r"cyberattacks?|cybersecurity|data breach|outage|system failure|service disruption|"
+    r"assembly line|final assembly|new plant|supplier base)\b|"
+    r"導入|退役|発注|受注|契約|納入|引き渡し|引渡し|決算|増資|経営破綻|整備|耐空性|貨物機|資金調達|運航停止|"
+    r"路線|就航|拡大|増便|不正アクセス|サイバー攻撃|システム障害|サービス停止|情報漏えい|"
+    r"組立工場|最終組立|サプライヤー", re.I)
 EXCLUDE = re.compile(
-    r"\b(?:military|fighter|missiles?|warplanes?|combat|USAF|NATO|army|navy|air force|"
+    r"\b(?:military|fighter|missiles?|warplanes?|bombers?|b-\s?52|combat|USAF|NATO|army|navy|air force|"
     r"sponsored|advertorial|giveaway|credit cards?|points and miles)\b|戦闘機|軍用機|ミサイル|航空券セール|キャンペーン", re.I)
 
 
