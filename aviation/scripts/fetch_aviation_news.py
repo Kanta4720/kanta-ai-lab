@@ -212,9 +212,10 @@ def select_top5(articles):
         return []
 
     listing = [f"{i}: [{a['source']} / {a['category']}] {a['title']} — {a.get('summary', '')[:80]}" for i, a in enumerate(articles)]
-    prompt  = f"""以下の航空業界ニュースから、航空機リース業界のプロにとって最重要な記事を最大5件選び、重要度順のインデックス番号をJSON配列で返してください。
+    prompt  = f"""以下の航空業界ニュースから、航空機リース業界の読者に価値のある独立した記事を最大5件選び、重要度順のインデックス番号をJSON配列で返してください。
 リース取引・機材動向・航空会社財務・規制リスクを重視し、同じ出来事は言語や媒体が違っても1件とする。
-同じ出来事であれば当事者や規制当局の原文を優先する。重要な独立した話題に絞り、件数を埋めるためだけに追加しない。同じ記事が別の話題にも触れている場合、内容が重なる記事は1本にまとめる。
+同じ出来事であれば当事者や規制当局の原文を優先する。重要な独立した話題を選び、件数を埋めるためだけに追加しない。同じ記事が別の話題にも触れている場合、内容が重なる記事は1本にまとめる。
+独立した重要ニュースが複数ある日は、1本だけに絞らず最大5件まで選ぶ。3件以上の候補がそれぞれ別の重要な動き（機材・路線・航空会社運営・安全や規制など）を伝えている場合は、原則として少なくとも3件を選ぶ。明らかに無関係、重複、または根拠が弱い候補は除外する。
 
 ニュース一覧:
 {json.dumps(listing, ensure_ascii=False, indent=2)}
@@ -232,11 +233,42 @@ def select_top5(articles):
         )
         result  = json.loads(resp.choices[0].message.content)
         indices = result.get("top5_indices", [])
-        return editorial_selection(articles, indices) or articles[:1]
+        selected = editorial_selection(articles, indices)
+        if selected:
+            return ensure_brief_coverage(articles, selected)
+        # An empty or malformed model selection should not silently collapse a
+        # multi-story issue to one article. All inputs have already passed the
+        # relevance, freshness, duplicate, and source-quality filters above.
+        return ensure_brief_coverage(articles, editorial_selection(articles, range(len(articles))))
     except Exception as e:
         check_rate_limit(e)
         print(f"[TOP5選定エラー] {e}")
-        return editorial_selection(articles, range(len(articles)))
+        return ensure_brief_coverage(articles, editorial_selection(articles, range(len(articles))))
+
+
+def ensure_brief_coverage(articles, selected, minimum=3):
+    """Keep a short brief from collapsing to one story when other eligible items exist."""
+    goal = min(minimum, len(articles))
+    if len(selected) >= goal:
+        return selected[:5]
+
+    selected_ids = {id(item) for item in selected}
+    indices = [i for i, item in enumerate(articles) if id(item) in selected_ids]
+    categories = {item.get("category") for item in selected}
+
+    # Prefer another subject area first, while retaining the editor's order and
+    # the existing two-stories-per-source cap.
+    remaining = [i for i, item in enumerate(articles) if id(item) not in selected_ids]
+    remaining.sort(key=lambda i: articles[i].get("category") in categories)
+    for index in remaining:
+        proposed = editorial_selection(articles, [*indices, index])
+        if len(proposed) == len(indices):
+            continue
+        indices.append(index)
+        categories.add(articles[index].get("category"))
+        if len(indices) >= goal:
+            break
+    return editorial_selection(articles, indices)
 
 # --- メイン処理 --- #
 
