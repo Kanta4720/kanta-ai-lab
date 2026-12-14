@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-13 18:31",
+  "updated_at_jst": "2026-12-14 18:56",
   "lessor_stocks": [
     {
       "symbol": "AER",
@@ -21,10 +21,10 @@
       "symbol": "2588.HK",
       "name": "BOC Aviation",
       "currency": "HKD",
-      "price": 78.8,
-      "change": -1.15,
-      "change_pct": -1.44,
-      "date": "2026-12-11"
+      "price": 81.05,
+      "change": 2.25,
+      "change_pct": 2.86,
+      "date": "2026-12-14"
     }
   ],
   "airline_stocks": [
@@ -68,19 +68,19 @@
       "symbol": "9202.T",
       "name": "ANA",
       "currency": "JPY",
-      "price": 3399.0,
-      "change": 59.0,
-      "change_pct": 1.77,
-      "date": "2026-12-11"
+      "price": 3481.0,
+      "change": 82.0,
+      "change_pct": 2.41,
+      "date": "2026-12-14"
     },
     {
       "symbol": "9201.T",
       "name": "JAL",
       "currency": "JPY",
-      "price": 3569.0,
-      "change": 13.0,
-      "change_pct": 0.37,
-      "date": "2026-12-11"
+      "price": 3679.0,
+      "change": 110.0,
+      "change_pct": 3.08,
+      "date": "2026-12-14"
     }
   ],
   "mfr_stocks": [
@@ -97,10 +97,10 @@
       "symbol": "AIR.PA",
       "name": "Airbus",
       "currency": "EUR",
-      "price": 202.6,
-      "change": 1.45,
-      "change_pct": 0.72,
-      "date": "2026-12-11"
+      "price": 202.85,
+      "change": 0.25,
+      "change_pct": 0.12,
+      "date": "2026-12-14"
     }
   ],
   "jet_fuel": [
@@ -120,39 +120,39 @@
     {
       "name": "Brent原油",
       "unit": "USD/bbl",
-      "price": 83.04,
-      "change_pct": -7.92,
-      "date": "2026-12-11"
+      "price": 84.04,
+      "change_pct": -0.86,
+      "date": "2026-12-14"
     },
     {
       "name": "WTI原油",
       "unit": "USD/bbl",
-      "price": 77.2,
-      "change_pct": -5.75,
-      "date": "2026-12-11"
+      "price": 78.13,
+      "change_pct": 1.2,
+      "date": "2026-12-14"
     }
   ],
   "fx_rates": [
     {
       "symbol": "EUR/USD",
       "name": "ユーロ/米ドル",
-      "price": 1.0762,
-      "change_pct": -1.195,
-      "date": "2026-12-11"
+      "price": 1.0767,
+      "change_pct": 0.043,
+      "date": "2026-12-14"
     },
     {
       "symbol": "USD/JPY",
       "name": "米ドル/円",
-      "price": 161.56,
-      "change_pct": 0.289,
-      "date": "2026-12-11"
+      "price": 161.851,
+      "change_pct": 0.18,
+      "date": "2026-12-14"
     },
     {
       "symbol": "USD/HKD",
       "name": "米ドル/香港ドル",
-      "price": 7.83,
-      "change_pct": -0.038,
-      "date": "2026-12-13"
+      "price": 7.8322,
+      "change_pct": -0.01,
+      "date": "2026-12-14"
     }
   ],
   "rates": [
