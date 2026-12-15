@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-16",
+  "article": {
+    "title": "管制システムの作り手に、EU共通の承認。",
+    "topic_key": "EASAによるインドラの航空管制システム設計・製造組織承認",
+    "genre": "ニュース",
+    "story": [
+      "欧州航空安全庁（EASA）が、管制システム大手インドラを設計・製造組織として承認した。",
+      "対象には、航空管制のデータ処理や地上の安全網が含まれる。",
+      "複雑な組織に分類される企業では初の承認で、EU共通の認証により、加盟国ごとの審査の重複を減らせる。"
+    ],
+    "why_interesting": "飛行機を安全に飛ばす裏側では、管制システムを作る会社にも共通の認証ルールがあるんだ。",
+    "takeaway": "「管制システムのメーカーにも、EU共通の承認制度があるんだって。」",
+    "source": "EASA",
+    "source_url": "https://www.easa.europa.eu/newsroom-and-events/press-releases/first-europes-major-air-traffic-control-system-manufacturers-approved-under-new-eu-atmans-equipment"
+  }
+}
