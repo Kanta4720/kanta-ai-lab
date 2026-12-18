@@ -1,4 +1,17 @@
 {
-  "date": "2026-12-17",
-  "article": null
+  "date": "2026-12-18",
+  "article": {
+    "title": "貨物会社の新本社、訓練設備はそのまま使えない？",
+    "topic_key": "Atlas Airの旧Spiritキャンパスへの本社移転計画と機材に合わないシミュレーター",
+    "genre": "航空会社の戦略",
+    "story": [
+      "Atlas Airは2026年12月、ニューヨーク州から旧Spirit Airlinesのフロリダ州ダニアビーチ・キャンパスへ本社を移す計画を明らかにした。",
+      "そこにはオフィスや訓練施設、従業員向けの住居までそろう。",
+      "ただ、訓練センターのシミュレーターはAtlas Airの機材に対応していないという。"
+    ],
+    "why_interesting": "航空会社向けに作られた施設でも、旅客機用の訓練設備が貨物機にそのまま使えるとは限らない。",
+    "takeaway": "「Atlas Airは旧Spiritのキャンパスに本社を移す計画だけど、訓練シミュレーターは自社の機材に合わないんだって。」",
+    "source": "Simple Flying",
+    "source_url": "https://simpleflying.com/why-atlas-air-leaving-white-plains-headquarters-2024-for-spirits-old-campus/"
+  }
 }
