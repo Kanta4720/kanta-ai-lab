@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-18 10:19",
+  "updated_at_jst": "2026-12-19 10:07",
   "lessor_stocks": [
     {
       "symbol": "AER",
@@ -19,9 +19,9 @@
       "symbol": "2588.HK",
       "name": "BOC Aviation",
       "currency": "HKD",
-      "price": 79.2,
-      "change": -1.0,
-      "change_pct": -1.25,
+      "price": 80.3,
+      "change": 0.1,
+      "change_pct": 0.12,
       "date": "2026-12-18"
     }
   ],
@@ -67,9 +67,9 @@
       "symbol": "9201.T",
       "name": "JAL",
       "currency": "JPY",
-      "price": 3628.0,
-      "change": -8.0,
-      "change_pct": -0.22,
+      "price": 3650.0,
+      "change": 14.0,
+      "change_pct": 0.39,
       "date": "2026-12-18"
     }
   ],
@@ -97,78 +97,76 @@
       "source": "EIA / FRED",
       "source_url": "https://fred.stlouisfed.org/series/DJFUELUSGULF",
       "region": "米国ガルフコースト",
-      "price": 2.712,
-      "date": "2026-12-15",
-      "change_pct": -1.02
+      "price": null,
+      "status": "unavailable"
     }
   ],
   "commodities": [
     {
       "name": "Brent原油",
       "unit": "USD/bbl",
-      "price": 87.29,
-      "change_pct": 1.29,
-      "date": "2026-12-17"
+      "price": 88.23,
+      "change_pct": -1.59,
+      "date": "2026-12-18"
     },
     {
       "name": "WTI原油",
       "unit": "USD/bbl",
-      "price": 80.44,
-      "change_pct": 2.68,
-      "date": "2026-12-17"
+      "price": 81.05,
+      "change_pct": -0.56,
+      "date": "2026-12-18"
     }
   ],
   "fx_rates": [
     {
       "symbol": "EUR/USD",
       "name": "ユーロ/米ドル",
-      "price": 1.0739,
-      "change_pct": 0.629,
+      "price": 1.0731,
+      "change_pct": 0.553,
       "date": "2026-12-18"
     },
     {
       "symbol": "USD/JPY",
       "name": "米ドル/円",
-      "price": 161.318,
-      "change_pct": -0.509,
+      "price": 161.496,
+      "change_pct": -0.4,
       "date": "2026-12-18"
     },
     {
       "symbol": "USD/HKD",
       "name": "米ドル/香港ドル",
-      "price": 7.8334,
-      "change_pct": -0.007,
-      "date": "2026-12-18"
+      "price": 7.8349,
+      "change_pct": 0.009,
+      "date": "2026-12-19"
     }
   ],
   "rates": [
     {
       "name": "SOFR",
-      "value": 4.18,
+      "value": 4.17,
       "unit": "%",
-      "date": "2026-12-16"
+      "date": "2026-12-17"
     },
     {
       "name": "EURIBOR 3M",
       "frequency": "monthly",
-      "value": 2.7874762,
-      "change": 0.15279439999999989,
       "unit": "%",
-      "date": "2026-11"
+      "value": null,
+      "status": "unavailable"
     },
     {
       "name": "米10年債",
-      "value": 4.971,
+      "value": 4.979,
       "unit": "%",
-      "change": 0.076,
-      "date": "2026-12-17"
+      "change": 0.008,
+      "date": "2026-12-18"
     },
     {
       "name": "米3ヶ月債",
-      "value": 4.28,
+      "value": 4.29,
       "unit": "%",
-      "change": 0.005,
-      "date": "2026-12-17"
+      "change": 0.01,
+      "date": "2026-12-18"
     }
   ]
 }
