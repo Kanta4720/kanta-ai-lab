@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "article": {
-    "title": "ラウンジゼロのサウスウエスト、全米最大を狙う。",
-    "topic_key": "サウスウエスト航空が計画する全米11カ所のIcon Loungeとデンバーの旗艦拠点",
-    "genre": "航空会社の戦略",
+    "title": "787の翼、飛ぶと大きくしなる。",
+    "topic_key": "ボーイング787の後退した翼端形状と飛行中のしなり",
+    "genre": "機体の仕組み",
     "story": [
-      "ラウンジを持たないサウスウエスト航空が、全米11カ所の「Icon Lounge」を計画中。",
-      "デンバーの拠点は2029年開業予定で、広さは約7万平方フィート。",
-      "実現すれば、米国最大の航空会社ラウンジになる見込みだ。"
+      "787の翼は、飛行中に大きく上へしなる。",
+      "翼端が後ろへ長く伸びた形で、独立したウィングレット（翼端の立ち上がり）はない。",
+      "一方、A350-1000は翼端に大きなウィングレットを持つ。"
     ],
-    "why_interesting": "これまでラウンジゼロだった航空会社が、地上での上質な体験づくりに大きく舵を切る。座席だけでなく、ラウンジでも大手各社を追う作戦だ。",
-    "takeaway": "「サウスウエスト、2029年に米国最大級のラウンジをデンバーに作る計画なんだって」と話せる。",
+    "why_interesting": "同じ長距離機でも、翼の端のデザインがこんなに違う。空で見比べたくなるね。",
+    "takeaway": "「787の翼って、飛ぶと大きくしなるんだよ」と話せる。",
     "source": "Simple Flying",
-    "source_url": "https://simpleflying.com/southwest-airlines-planning-beat-out-united-lounge-54000-square-foot-capacity-game/"
+    "source_url": "https://simpleflying.com/airbus-a350-how-much-bigger-than-the-boeing-787-dreamliner/"
   }
 }

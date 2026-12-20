@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-20",
+  "article": {
+    "title": "787の翼、飛ぶと大きくしなる。",
+    "topic_key": "ボーイング787の後退した翼端形状と飛行中のしなり",
+    "genre": "機体の仕組み",
+    "story": [
+      "787の翼は、飛行中に大きく上へしなる。",
+      "翼端が後ろへ長く伸びた形で、独立したウィングレット（翼端の立ち上がり）はない。",
+      "一方、A350-1000は翼端に大きなウィングレットを持つ。"
+    ],
+    "why_interesting": "同じ長距離機でも、翼の端のデザインがこんなに違う。空で見比べたくなるね。",
+    "takeaway": "「787の翼って、飛ぶと大きくしなるんだよ」と話せる。",
+    "source": "Simple Flying",
+    "source_url": "https://simpleflying.com/airbus-a350-how-much-bigger-than-the-boeing-787-dreamliner/"
+  }
+}

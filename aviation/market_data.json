@@ -1,12 +1,14 @@
 {
-  "updated_at_jst": "2026-12-19 10:07",
+  "updated_at_jst": "2026-12-20 09:39",
   "lessor_stocks": [
     {
       "symbol": "AER",
       "name": "AerCap",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 170.18,
+      "change": 0.91,
+      "change_pct": 0.54,
+      "date": "2026-12-18"
     },
     {
       "symbol": "AL",
@@ -30,29 +32,37 @@
       "symbol": "UAL",
       "name": "United",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 106.82,
+      "change": 1.62,
+      "change_pct": 1.54,
+      "date": "2026-12-18"
     },
     {
       "symbol": "DAL",
       "name": "Delta",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 81.65,
+      "change": 1.54,
+      "change_pct": 1.92,
+      "date": "2026-12-18"
     },
     {
       "symbol": "AAL",
       "name": "American",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 12.35,
+      "change": 0.34,
+      "change_pct": 2.83,
+      "date": "2026-12-18"
     },
     {
       "symbol": "RYAAY",
       "name": "Ryanair",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 57.32,
+      "change": 0.06,
+      "change_pct": 0.1,
+      "date": "2026-12-18"
     },
     {
       "symbol": "9202.T",
@@ -78,15 +88,19 @@
       "symbol": "BA",
       "name": "Boeing",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 156.34,
+      "change": 4.14,
+      "change_pct": 2.72,
+      "date": "2026-12-18"
     },
     {
       "symbol": "AIR.PA",
       "name": "Airbus",
       "currency": "EUR",
-      "price": null,
-      "status": "unavailable"
+      "price": 199.48,
+      "change": 2.66,
+      "change_pct": 1.35,
+      "date": "2026-12-18"
     }
   ],
   "jet_fuel": [
@@ -105,15 +119,15 @@
     {
       "name": "Brent原油",
       "unit": "USD/bbl",
-      "price": 88.23,
-      "change_pct": -1.59,
+      "price": 90.02,
+      "change_pct": 0.4,
       "date": "2026-12-18"
     },
     {
       "name": "WTI原油",
       "unit": "USD/bbl",
-      "price": 81.05,
-      "change_pct": -0.56,
+      "price": 81.25,
+      "change_pct": -0.32,
       "date": "2026-12-18"
     }
   ],
@@ -121,9 +135,9 @@
     {
       "symbol": "EUR/USD",
       "name": "ユーロ/米ドル",
-      "price": 1.0731,
-      "change_pct": 0.553,
-      "date": "2026-12-18"
+      "price": 1.0669,
+      "change_pct": -0.575,
+      "date": "2026-12-19"
     },
     {
       "symbol": "USD/JPY",
@@ -135,9 +149,9 @@
     {
       "symbol": "USD/HKD",
       "name": "米ドル/香港ドル",
-      "price": 7.8349,
-      "change_pct": 0.009,
-      "date": "2026-12-19"
+      "price": 7.8352,
+      "change_pct": 0.013,
+      "date": "2026-12-20"
     }
   ],
   "rates": [
@@ -150,9 +164,10 @@
     {
       "name": "EURIBOR 3M",
       "frequency": "monthly",
+      "value": 2.7874762,
+      "change": 0.15279439999999989,
       "unit": "%",
-      "value": null,
-      "status": "unavailable"
+      "date": "2026-11"
     },
     {
       "name": "米10年債",
