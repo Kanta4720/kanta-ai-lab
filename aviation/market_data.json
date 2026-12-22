@@ -1,14 +1,14 @@
 {
-  "updated_at_jst": "2026-12-21 10:02",
+  "updated_at_jst": "2026-12-22 12:12",
   "lessor_stocks": [
     {
       "symbol": "AER",
       "name": "AerCap",
       "currency": "USD",
-      "price": 170.18,
-      "change": 0.91,
-      "change_pct": 0.54,
-      "date": "2026-12-18"
+      "price": 172.04,
+      "change": 1.86,
+      "change_pct": 1.09,
+      "date": "2026-12-21"
     },
     {
       "symbol": "AL",
@@ -21,10 +21,10 @@
       "symbol": "2588.HK",
       "name": "BOC Aviation",
       "currency": "HKD",
-      "price": 80.3,
-      "change": 0.1,
-      "change_pct": 0.12,
-      "date": "2026-12-18"
+      "price": 81.6,
+      "change": 1.7,
+      "change_pct": 2.13,
+      "date": "2026-12-22"
     }
   ],
   "airline_stocks": [
@@ -32,55 +32,55 @@
       "symbol": "UAL",
       "name": "United",
       "currency": "USD",
-      "price": 106.82,
-      "change": 1.62,
-      "change_pct": 1.54,
-      "date": "2026-12-18"
+      "price": 106.51,
+      "change": -0.31,
+      "change_pct": -0.29,
+      "date": "2026-12-21"
     },
     {
       "symbol": "DAL",
       "name": "Delta",
       "currency": "USD",
-      "price": 81.65,
-      "change": 1.54,
-      "change_pct": 1.92,
-      "date": "2026-12-18"
+      "price": 82.21,
+      "change": 0.56,
+      "change_pct": 0.69,
+      "date": "2026-12-21"
     },
     {
       "symbol": "AAL",
       "name": "American",
       "currency": "USD",
-      "price": 12.35,
-      "change": 0.34,
-      "change_pct": 2.83,
-      "date": "2026-12-18"
+      "price": 12.15,
+      "change": -0.2,
+      "change_pct": -1.62,
+      "date": "2026-12-21"
     },
     {
       "symbol": "RYAAY",
       "name": "Ryanair",
       "currency": "USD",
-      "price": 57.32,
-      "change": 0.06,
-      "change_pct": 0.1,
-      "date": "2026-12-18"
+      "price": 58.31,
+      "change": 0.99,
+      "change_pct": 1.73,
+      "date": "2026-12-21"
     },
     {
       "symbol": "9202.T",
       "name": "ANA",
       "currency": "JPY",
-      "price": 3466.0,
-      "change": 11.0,
-      "change_pct": 0.32,
-      "date": "2026-12-21"
+      "price": 3572.0,
+      "change": 54.0,
+      "change_pct": 1.53,
+      "date": "2026-12-22"
     },
     {
       "symbol": "9201.T",
       "name": "JAL",
       "currency": "JPY",
-      "price": 3677.0,
-      "change": 27.0,
-      "change_pct": 0.74,
-      "date": "2026-12-21"
+      "price": 3740.0,
+      "change": 36.0,
+      "change_pct": 0.97,
+      "date": "2026-12-22"
     }
   ],
   "mfr_stocks": [
@@ -88,19 +88,17 @@
       "symbol": "BA",
       "name": "Boeing",
       "currency": "USD",
-      "price": 156.34,
-      "change": 4.14,
-      "change_pct": 2.72,
-      "date": "2026-12-18"
+      "price": 161.18,
+      "change": 4.84,
+      "change_pct": 3.1,
+      "date": "2026-12-21"
     },
     {
       "symbol": "AIR.PA",
       "name": "Airbus",
       "currency": "EUR",
-      "price": 199.48,
-      "change": 2.66,
-      "change_pct": 1.35,
-      "date": "2026-12-18"
+      "price": null,
+      "status": "unavailable"
     }
   ],
   "jet_fuel": [
@@ -111,55 +109,56 @@
       "source": "EIA / FRED",
       "source_url": "https://fred.stlouisfed.org/series/DJFUELUSGULF",
       "region": "米国ガルフコースト",
-      "price": null,
-      "status": "unavailable"
+      "price": 2.712,
+      "date": "2026-12-15",
+      "change_pct": -1.02
     }
   ],
   "commodities": [
     {
       "name": "Brent原油",
       "unit": "USD/bbl",
-      "price": 87.95,
-      "change_pct": -2.3,
-      "date": "2026-12-20"
+      "price": 88.51,
+      "change_pct": -1.68,
+      "date": "2026-12-21"
     },
     {
       "name": "WTI原油",
       "unit": "USD/bbl",
-      "price": 80.85,
-      "change_pct": -0.49,
-      "date": "2026-12-20"
+      "price": 81.54,
+      "change_pct": 0.36,
+      "date": "2026-12-21"
     }
   ],
   "fx_rates": [
     {
       "symbol": "EUR/USD",
       "name": "ユーロ/米ドル",
-      "price": 1.0693,
-      "change_pct": -0.352,
-      "date": "2026-12-21"
+      "price": 1.0689,
+      "change_pct": 0.083,
+      "date": "2026-12-22"
     },
     {
       "symbol": "USD/JPY",
       "name": "米ドル/円",
-      "price": 161.677,
-      "change_pct": 0.112,
-      "date": "2026-12-21"
+      "price": 161.737,
+      "change_pct": 0.028,
+      "date": "2026-12-22"
     },
     {
       "symbol": "USD/HKD",
       "name": "米ドル/香港ドル",
-      "price": 7.8335,
-      "change_pct": -0.009,
-      "date": "2026-12-21"
+      "price": 7.8317,
+      "change_pct": -0.035,
+      "date": "2026-12-22"
     }
   ],
   "rates": [
     {
       "name": "SOFR",
-      "value": 4.17,
+      "value": 4.18,
       "unit": "%",
-      "date": "2026-12-17"
+      "date": "2026-12-18"
     },
     {
       "name": "EURIBOR 3M",
@@ -171,17 +170,17 @@
     },
     {
       "name": "米10年債",
-      "value": 4.979,
+      "value": 5.01,
       "unit": "%",
-      "change": 0.008,
-      "date": "2026-12-18"
+      "change": 0.031,
+      "date": "2026-12-21"
     },
     {
       "name": "米3ヶ月債",
-      "value": 4.29,
+      "value": 4.303,
       "unit": "%",
-      "change": 0.01,
-      "date": "2026-12-18"
+      "change": 0.013,
+      "date": "2026-12-21"
     }
   ]
 }
