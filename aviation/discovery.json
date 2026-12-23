@@ -1,4 +1,18 @@
 {
-  "date": "2026-12-22",
-  "article": null
+  "date": "2026-12-23",
+  "article": {
+    "title": "欧州が航空の「要注意10項目」を初選定。",
+    "topic_key": "EASAの2027年欧州航空安全計画が初めて示した10の重点安全トピック",
+    "genre": "事故と安全",
+    "story": [
+      "EASAが2027年版の欧州航空安全計画を公表した。",
+      "初めて、データと運航経験をもとに、特にリスクの高い「安全トピック」10項目を選んだ。",
+      "衛星測位への妨害やリチウム電池火災、滑走路侵入などが含まれる。",
+      "これは対策が完了したという話ではなく、これから取り組む優先課題だ。"
+    ],
+    "why_interesting": "危険を挙げるだけでなく、リスクと計画中の対策を結び付けて示したのがポイント。",
+    "takeaway": "「欧州は衛星測位の妨害や電池火災を、航空安全の重点課題に挙げたんだって。」",
+    "source": "EASA",
+    "source_url": "https://www.easa.europa.eu/newsroom-and-events/press-releases/easa-publishes-new-european-plan-aviation-safety-strengthening-link-between-strategy-risks-and"
+  }
 }

@@ -1,0 +1,173 @@
+{
+  "updated_at_jst": "2026-12-23 11:03",
+  "lessor_stocks": [
+    {
+      "symbol": "AER",
+      "name": "AerCap",
+      "currency": "USD",
+      "price": null,
+      "status": "unavailable"
+    },
+    {
+      "symbol": "AL",
+      "name": "Air Lease",
+      "currency": "USD",
+      "price": null,
+      "status": "unavailable"
+    },
+    {
+      "symbol": "2588.HK",
+      "name": "BOC Aviation",
+      "currency": "HKD",
+      "price": 82.55,
+      "change": 0.6,
+      "change_pct": 0.73,
+      "date": "2026-12-23"
+    }
+  ],
+  "airline_stocks": [
+    {
+      "symbol": "UAL",
+      "name": "United",
+      "currency": "USD",
+      "price": null,
+      "status": "unavailable"
+    },
+    {
+      "symbol": "DAL",
+      "name": "Delta",
+      "currency": "USD",
+      "price": null,
+      "status": "unavailable"
+    },
+    {
+      "symbol": "AAL",
+      "name": "American",
+      "currency": "USD",
+      "price": null,
+      "status": "unavailable"
+    },
+    {
+      "symbol": "RYAAY",
+      "name": "Ryanair",
+      "currency": "USD",
+      "price": null,
+      "status": "unavailable"
+    },
+    {
+      "symbol": "9202.T",
+      "name": "ANA",
+      "currency": "JPY",
+      "price": 3532.0,
+      "change": -57.0,
+      "change_pct": -1.59,
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "9201.T",
+      "name": "JAL",
+      "currency": "JPY",
+      "price": 3689.0,
+      "change": -62.0,
+      "change_pct": -1.65,
+      "date": "2026-12-23"
+    }
+  ],
+  "mfr_stocks": [
+    {
+      "symbol": "BA",
+      "name": "Boeing",
+      "currency": "USD",
+      "price": null,
+      "status": "unavailable"
+    },
+    {
+      "symbol": "AIR.PA",
+      "name": "Airbus",
+      "currency": "EUR",
+      "price": null,
+      "status": "unavailable"
+    }
+  ],
+  "jet_fuel": [
+    {
+      "name": "ジェット燃料",
+      "symbol": "DJFUELUSGULF",
+      "unit": "USD/gal",
+      "source": "EIA / FRED",
+      "source_url": "https://fred.stlouisfed.org/series/DJFUELUSGULF",
+      "region": "米国ガルフコースト",
+      "price": 2.712,
+      "date": "2026-12-15",
+      "change_pct": -1.02
+    }
+  ],
+  "commodities": [
+    {
+      "name": "Brent原油",
+      "unit": "USD/bbl",
+      "price": 90.97,
+      "change_pct": 0.4,
+      "date": "2026-12-22"
+    },
+    {
+      "name": "WTI原油",
+      "unit": "USD/bbl",
+      "price": 84.18,
+      "change_pct": 2.73,
+      "date": "2026-12-22"
+    }
+  ],
+  "fx_rates": [
+    {
+      "symbol": "EUR/USD",
+      "name": "ユーロ/米ドル",
+      "price": 1.0696,
+      "change_pct": -0.096,
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "USD/JPY",
+      "name": "米ドル/円",
+      "price": 161.677,
+      "change_pct": -0.009,
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "USD/HKD",
+      "name": "米ドル/香港ドル",
+      "price": 7.8357,
+      "change_pct": 0.066,
+      "date": "2026-12-23"
+    }
+  ],
+  "rates": [
+    {
+      "name": "SOFR",
+      "value": 4.17,
+      "unit": "%",
+      "date": "2026-12-21"
+    },
+    {
+      "name": "EURIBOR 3M",
+      "frequency": "monthly",
+      "unit": "%",
+      "value": null,
+      "status": "unavailable"
+    },
+    {
+      "name": "米10年債",
+      "value": 5.011,
+      "unit": "%",
+      "change": 0.001,
+      "date": "2026-12-22"
+    },
+    {
+      "name": "米3ヶ月債",
+      "value": 4.33,
+      "unit": "%",
+      "change": 0.027,
+      "date": "2026-12-22"
+    }
+  ]
+}
