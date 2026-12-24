@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-24",
+  "article": {
+    "title": "ロケットの上下段、同じ塔がキャッチ！",
+    "topic_key": "SpaceXがStarshipとSuper Heavyの両段を同じ発射塔で回収",
+    "genre": "ニュース",
+    "story": [
+      "SpaceXは12月、軌道ロケットの上下2段を回収することに初めて成功した。",
+      "先にブースターのSuper Heavyを、約22時間後に軌道から戻ったStarshipを、同じ発射塔の機械アームで受け止めた。",
+      "Starshipは地球を14周し、Starlink衛星24機を展開してから戻ってきた。"
+    ],
+    "why_interesting": "ロケットを使い捨てず、上下段の両方を塔でつかむところまで実現したのが熱い。",
+    "takeaway": "「SpaceX、ロケットの上下段を同じ発射塔でキャッチしたんだって」と話せる。",
+    "source": "AeroTime",
+    "source_url": "https://www.aerotime.aero/articles/spacex-starship-super-heavy-first-double-catch"
+  }
+}
