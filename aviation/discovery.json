@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "article": {
-    "title": "ロケットの上下段、同じ塔がキャッチ！",
-    "topic_key": "SpaceXがStarshipとSuper Heavyの両段を同じ発射塔で回収",
-    "genre": "ニュース",
+    "title": "カンタス、6年間「747だけ」の航空会社だった。",
+    "topic_key": "1979年から1985年まで、世界で唯一の全機747運航会社だったカンタス",
+    "genre": "歴史",
     "story": [
-      "SpaceXは12月、軌道ロケットの上下2段を回収することに初めて成功した。",
-      "先にブースターのSuper Heavyを、約22時間後に軌道から戻ったStarshipを、同じ発射塔の機械アームで受け止めた。",
-      "Starshipは地球を14周し、Starlink衛星24機を展開してから戻ってきた。"
+      "1979年、最後の707が退役すると、カンタスは世界で唯一の「747だけの航空会社」になった。",
+      "1981年に747SP、1984年に747-300を導入。",
+      "1985年に767の運航を始めるまで、その状態が6年間続いた。"
     ],
-    "why_interesting": "ロケットを使い捨てず、上下段の両方を塔でつかむところまで実現したのが熱い。",
-    "takeaway": "「SpaceX、ロケットの上下段を同じ発射塔でキャッチしたんだって」と話せる。",
-    "source": "AeroTime",
-    "source_url": "https://www.aerotime.aero/articles/spacex-starship-super-heavy-first-double-catch"
+    "why_interesting": "ジャンボ機が主力、ではなく、運航する機種が本当に747だけ。カンタスの長距離路線を支えた時代の濃さが伝わる。",
+    "takeaway": "「カンタスは昔、世界で唯一、747だけを飛ばす航空会社だったんだって。」",
+    "source": "Simple Flying",
+    "source_url": "https://simpleflying.com/5-decades-how-long-qantas-flew-queen-skies-tranaspacific-journeys/"
   }
 }
