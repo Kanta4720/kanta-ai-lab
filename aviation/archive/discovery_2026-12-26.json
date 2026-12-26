@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-26",
+  "article": {
+    "title": "A350のスポイラー、フラップと一緒に下がる。",
+    "topic_key": "A350のフラップ展開時にスポイラーも下向きに動き、揚力を補う仕組み",
+    "genre": "機体の仕組み",
+    "story": [
+      "スポイラーは通常、揚力を減らす板。",
+      "でもA350はフラップを出すと、スポイラーも最大12度まで下向きに動く設計だ。",
+      "フラップと連携して、短いフラップで失う揚力の一部を補う。"
+    ],
+    "why_interesting": "揚力を減らす装置が、翼の仕組み次第で揚力を助ける側にも回るのが面白い。",
+    "takeaway": "「A350は、揚力を減らすスポイラーまでフラップと連携して揚力を補うんだって。」",
+    "source": "Simple Flying",
+    "source_url": "https://simpleflying.com/why-airbus-a350-remarkably-strong-short-field-performace-widebody-airliner/"
+  }
+}
