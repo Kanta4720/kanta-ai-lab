@@ -1,12 +1,14 @@
 {
-  "updated_at_jst": "2027-01-01 11:33",
+  "updated_at_jst": "2027-01-02 11:32",
   "lessor_stocks": [
     {
       "symbol": "AER",
       "name": "AerCap",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 173.54,
+      "change": -4.11,
+      "change_pct": -2.31,
+      "date": "2026-12-31"
     },
     {
       "symbol": "AL",
@@ -30,29 +32,37 @@
       "symbol": "UAL",
       "name": "United",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 105.31,
+      "change": -4.63,
+      "change_pct": -4.21,
+      "date": "2026-12-31"
     },
     {
       "symbol": "DAL",
       "name": "Delta",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 81.71,
+      "change": -2.76,
+      "change_pct": -3.27,
+      "date": "2026-12-31"
     },
     {
       "symbol": "AAL",
       "name": "American",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 11.91,
+      "change": -0.46,
+      "change_pct": -3.72,
+      "date": "2026-12-31"
     },
     {
       "symbol": "RYAAY",
       "name": "Ryanair",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 57.06,
+      "change": -1.5,
+      "change_pct": -2.56,
+      "date": "2026-12-31"
     },
     {
       "symbol": "9202.T",
@@ -78,15 +88,19 @@
       "symbol": "BA",
       "name": "Boeing",
       "currency": "USD",
-      "price": null,
-      "status": "unavailable"
+      "price": 158.98,
+      "change": -1.61,
+      "change_pct": -1.0,
+      "date": "2026-12-31"
     },
     {
       "symbol": "AIR.PA",
       "name": "Airbus",
       "currency": "EUR",
-      "price": null,
-      "status": "unavailable"
+      "price": 209.45,
+      "change": -0.1,
+      "change_pct": -0.05,
+      "date": "2026-12-31"
     }
   ],
   "jet_fuel": [
@@ -138,7 +152,7 @@
       "name": "米ドル/香港ドル",
       "price": 7.8431,
       "change_pct": 0.017,
-      "date": "2027-01-01"
+      "date": "2027-01-02"
     }
   ],
   "rates": [
@@ -151,10 +165,10 @@
     {
       "name": "EURIBOR 3M",
       "frequency": "monthly",
-      "value": 2.7874762,
-      "change": 0.15279439999999989,
+      "value": 2.8771818,
+      "change": 0.08970559999999983,
       "unit": "%",
-      "date": "2026-11"
+      "date": "2026-12"
     },
     {
       "name": "米10年債",
